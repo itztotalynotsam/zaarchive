@@ -163,7 +163,7 @@ npm run verify:links  # validate every link and asset in dist/`;
         <p>
           Articles, blog posts and lore records all start with a frontmatter block:
         </p>
-        <pre><code>{blogExample}</code></pre>
+        <pre tabindex="0"><code>{blogExample}</code></pre>
         <p>
           For articles, add <code>category</code> and optional <code>type</code>, <code>infobox</code> and <code>references</code> fields. For lore, add <code>universe</code> and <code>entityType</code>. Unknown fields are rejected by the schema.
         </p>
@@ -184,7 +184,7 @@ npm run verify:links  # validate every link and asset in dist/`;
             Add your Markdown or YAML file, then run:
           </li>
         </ol>
-        <pre><code>{runCommands}</code></pre>
+        <pre tabindex="0"><code>{runCommands}</code></pre>
         <p>
           Then open a pull request. The GitHub Actions workflow runs the same checks and deploys <code>main</code> to GitHub Pages automatically.
         </p>
@@ -193,7 +193,7 @@ npm run verify:links  # validate every link and asset in dist/`;
         <p>
           Articles live in <code>src/content/articles/</code> as Markdown. Unknown fields are rejected by the schema, so typos never reach production silently. Dates use ISO <code>YYYY-MM-DD</code> and <code>updated</code> cannot precede <code>created</code>.
         </p>
-        <pre><code>{articleExample}</code></pre>
+        <pre tabindex="0"><code>{articleExample}</code></pre>
 
         <h3 id="frontmatter-fields">Frontmatter field reference</h3>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Article frontmatter fields">
@@ -249,7 +249,7 @@ npm run verify:links  # validate every link and asset in dist/`;
         <p>
           Categories are pure data. Each YAML file in <code>src/content/categories/</code> declares one category; its ID is its path relative to that folder, minus the extension. A file at <code>telecommunications/satellite-comms.yaml</code> becomes the nested category <code>telecommunications/satellite-comms</code> and appears automatically on the directory, parent page, article filters and search qualifiers. Counts roll up from children to parents.
         </p>
-        <pre><code>{categoryExample}</code></pre>
+        <pre tabindex="0"><code>{categoryExample}</code></pre>
         <div class="callout">
           <span class="callout-mark" aria-hidden="true">!</span>
           <div>
@@ -262,12 +262,12 @@ npm run verify:links  # validate every link and asset in dist/`;
           Fictional material lives in its own namespace under <code>/lore/&lt;universe&gt;/&lt;slug&gt;/</code>. It never enters the article list, sitemap duplicates or surface-level search mixing: every record is indexed with <code>fiction: true</code>, shown with a visible “Fictional record” banner, and grouped by universe and entity type.
         </p>
         <h3 id="universe-manifest">1. Declare a universe</h3>
-        <pre><code>{universeExample}</code></pre>
+        <pre tabindex="0"><code>{universeExample}</code></pre>
         <h3 id="lore-record">2. Add lore records</h3>
         <p>
           The folder name under <code>src/content/lore/</code> must equal the <code>universe</code> frontmatter value. Relationships, timeline entry links and related slugs are validated against the same universe. Structured data — typed relationships, timelines, aliases — flows automatically into the universe page, aggregated timeline, backlinks, <code>graph.json</code> and the search index.
         </p>
-        <pre><code>{loreExample}</code></pre>
+        <pre tabindex="0"><code>{loreExample}</code></pre>
 
         <h2 id="review-checklist">Review checklist</h2>
         <ul>
