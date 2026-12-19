@@ -1,0 +1,59 @@
+---
+import type { Reference } from '../lib/archive';
+import { formatDate } from '../lib/url';
+
+interface Props {
+  references: Reference[];
+  fiction?: boolean;
+}
+
+const { references, fiction = false } = Astro.props;
+
+function metaLine(ref: Reference): string {
+  const parts: string[] = [];
+  if (ref.author) parts.push(ref.author);
+  if (ref.publisher) parts.push(ref.publisher);
+  if (ref.date) parts.push(ref.date);
+  if (ref.accessed) parts.push(`accessed ${formatDate(ref.accessed, 'long')}`);
+  return parts.join(' · ');
+}
+---
+
+{
+  references.length > 0 && (
+    <section class="references" aria-labelledby="references-title">
+      <h2 class="references-title" id="references-title">
+        {fiction ? 'Sources & in-universe references' : 'References'}
+      </h2>
+      {fiction && (
+        <p class="record-block-note">
+          In-universe sources are part of the fiction. External links, where present, point to real
+          material.
+        </p>
+      )}
+      <ol>
+        {references.map((ref) => {
+          const meta = metaLine(ref);
+          return (
+            <li>
+              {ref.url ? (
+                <a
+                  class="reference-title reference-link"
+                  href={ref.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {ref.title}
+                </a>
+              ) : (
+                <span class="reference-title">{ref.title}</span>
+              )}
+              {meta && <span class="reference-meta">{meta}</span>}
+              {ref.note && <span class="reference-meta">{ref.note}</span>}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  )
+}

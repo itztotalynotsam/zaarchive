@@ -1,0 +1,313 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getArchive } from '../../lib/archive';
+import { withBase } from '../../lib/url';
+import { siteConfig } from '../../../site.config.mjs';
+
+const archive = await getArchive();
+const articleExample = `---
+title: "My New Topic"
+description: "One or two sentences that explain why this record deserves a place in the archive."
+category: "telecommunications/mobile-networks"   # path of a category manifest
+tags:
+  - Mobile Networks
+  - Slovakia
+type: "documentation"        # article | documentation | research | note
+created: "2026-12-18"
+updated: "2026-12-18"
+related:
+  - 5g-sa
+featured: false
+infobox:
+  title: "My New Topic"
+  image: "network-topology.webp"   # file in src/assets/images/
+  imageAlt: "What the illustration shows."
+  caption: "Optional caption."
+  fields:
+    - label: "Key fact"
+      value: "Short value"
+references:
+  - title: "Primary source"
+    url: "https://example.org/source"
+    publisher: "Organisation"
+    accessed: "2026-12-18"
+    note: "What this source supports."
+---
+
+Write the article in Markdown. Link to other records with base-less paths such as
+[5G SA](/articles/5g-sa/) or [Mara Venn](/lore/the-halcyon-reach/mara-venn/).
+External links open in a new tab automatically.`;
+
+const categoryExample = `# src/content/categories/telecommunications/satellite-comms.yaml
+title: "Satellite Communications"
+description: "Orbital relays, constellations and the ground stations that talk to them."
+order: 30
+glyph: "SAT"
+featured: false`;
+
+const loreExample = `---
+title: "Example Character"
+description: "A one-sentence summary of who this invented person is."
+universe: "the-halcyon-reach"     # must match the folder and universe manifest id
+entityType: "character"           # character | organization | location | event | item | concept | timeline | other
+aliases:
+  - "The Example"
+tags:
+  - Character
+created: "2026-12-18"
+updated: "2026-12-18"
+related:
+  - mara-venn
+relationships:
+  - target: lantern-cartographers
+    type: "Member of"
+    description: "Optional context for the connection."
+timeline:
+  - date: "341 LC"
+    title: "Something happened"
+    entry: "lantern-cartographers"
+    description: "Optional detail."
+infobox:
+  title: "Example Character"
+  fields:
+    - label: "Home"
+      value: "Somewhere fictional"
+references:
+  - title: "An in-universe source"
+    publisher: "Imaginary Archive"
+    note: "In-universe source. Fictional."
+---
+
+Body text in Markdown. Link to [Mara Venn](/lore/the-halcyon-reach/mara-venn/).`;
+
+const universeExample = `# src/content/universes/the-halcyon-reach.yaml
+id: "the-halcyon-reach"           # must match the filename
+name: "The Halcyon Reach"
+tagline: "A short evocative line."
+description: "Two or three sentences describing the invented world."
+glyph: "HR"
+order: 10
+image: "halcyon-reach-map.webp"   # optional, in src/assets/images/
+imageAlt: "What the map shows."
+caption: "Optional caption."`;
+
+const runCommands = `npm ci                # install exact dependencies
+npm run dev           # local dev server
+npm run build         # astro check + static build into dist/
+npm run preview       # preview the production build
+npm run check         # TypeScript / Astro diagnostics only
+npm test              # Vitest unit tests
+npm run test:e2e      # Playwright end-to-end and accessibility tests
+npm run verify:links  # validate every link and asset in dist/`;
+---
+
+<BaseLayout
+  title="Contribute"
+  description="How to contribute articles, categories, fictional lore records and universes to ZAARCHIVE — Markdown-only, reviewed by tests and validated before every deployment."
+  canonicalPath="/contribute/"
+  active="contribute"
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: withBase('/') }, { label: 'Contribute' }]} />
+
+    <header class="page-head">
+      <p class="eyebrow">Open archive · Markdown only</p>
+      <h1 class="page-title">Contribute to <span class="accent">ZAARCHIVE</span></h1>
+      <p class="page-lede">
+        ZAARCHIVE is a static site built from plain Markdown files and YAML manifests. There is no
+        database, no admin panel and no backend to learn: if you can write a Markdown file with a short
+        frontmatter block, you can add an article or a fictional record. Every contribution is validated
+        automatically — schema checks, link validation, unit tests and the production build must pass
+        before GitHub Pages deploys.
+      </p>
+      <div class="page-meta-row">
+        <span class="badge badge-green">{archive.stats.articles} existing articles</span>
+        <span class="badge">{archive.stats.categories} categories</span>
+        <span class="badge badge-blue">{archive.stats.lore} lore records</span>
+        <span class="badge">Markdown + YAML</span>
+        <span class="badge">Astro static build</span>
+      </div>
+    </header>
+
+    <div class="article-main">
+      <div class="prose">
+        <h2 id="quick-start">Quick start</h2>
+        <ol>
+          <li>
+            Clone <a href={siteConfig.repoUrl} target="_blank" rel="noopener noreferrer">the repository</a>
+            and run <code>npm ci</code> (Node 24 is used in CI). Start the dev server with
+            <code>npm run dev</code>.
+          </li>
+          <li>
+            Add an article as <code>src/content/articles/&lt;slug&gt;.md</code>. The filename is the
+            permanent URL slug, so use lowercase kebab-case. Choose a category that already exists in
+            <code>src/content/categories/</code>.
+          </li>
+          <li>
+            Need a new shelf? Add a YAML manifest under <code>src/content/categories/</code>. Nesting is
+            just a folder path — no interface code changes.
+          </li>
+          <li>
+            For invented worlds, add a universe manifest in <code>src/content/universes/</code> and lore
+            records under <code>src/content/lore/&lt;universe&gt;/&lt;slug&gt;.md</code>.
+          </li>
+          <li>
+            Run <code>npm run build</code>, <code>npm test</code> and <code>npm run verify:links</code>,
+            then open a pull request. The GitHub Actions workflow runs the same checks and deploys
+            <code>main</code> to GitHub Pages.
+          </li>
+        </ol>
+
+        <div class="callout">
+          <span class="callout-mark" aria-hidden="true">i</span>
+          <div>
+            <strong>Full authoring guide.</strong> The repository’s
+            <a
+              href={`${siteConfig.repoUrl}/blob/main/docs/authoring.md`}
+              target="_blank"
+              rel="noopener noreferrer">docs/authoring.md</a
+            >
+            covers every frontmatter field, URL rule, category/universe manifest, image handling, lore
+            system, validation rules and troubleshooting. This page is the short version.
+          </div>
+        </div>
+
+        <h2 id="article-frontmatter">Article frontmatter</h2>
+        <p>
+          Articles live in <code>src/content/articles/</code> as Markdown. Unknown fields are rejected by
+          the schema, so typos never reach production silently. Dates use ISO <code>YYYY-MM-DD</code> and
+          <code>updated</code> cannot precede <code>created</code>.
+        </p>
+
+        <pre><code>{articleExample}</code></pre>
+
+        <h3 id="frontmatter-fields">Frontmatter field reference</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Article frontmatter fields">
+          <table>
+            <thead>
+              <tr><th>Field</th><th>Required</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>title</code></td><td>Yes</td><td>2–120 characters.</td></tr>
+              <tr><td><code>description</code></td><td>Yes</td><td>20–360 characters; used for cards, meta description and search snippets.</td></tr>
+              <tr><td><code>category</code></td><td>Yes</td><td>Category ID path, e.g. <code>random</code> or <code>science/atmospheric-science</code>.</td></tr>
+              <tr><td><code>tags</code></td><td>Yes</td><td>1–12 tags. Each tag links to a pre-filled local search.</td></tr>
+              <tr><td><code>type</code></td><td>No</td><td><code>article</code> (default), <code>documentation</code>, <code>research</code> or <code>note</code>.</td></tr>
+              <tr><td><code>created</code>, <code>updated</code></td><td>Yes</td><td>ISO dates. <code>updated</code> must be on or after <code>created</code>.</td></tr>
+              <tr><td><code>related</code></td><td>No</td><td>List of existing article slugs. Self-references and missing slugs fail the build.</td></tr>
+              <tr><td><code>featured</code>, <code>featuredOrder</code></td><td>No</td><td>Controls the homepage “Featured articles” shelf and its ordering.</td></tr>
+              <tr><td><code>infobox</code></td><td>No</td><td>Optional <code>title</code>, <code>image</code>, <code>imageAlt</code>, <code>caption</code> and <code>fields</code> (label/value pairs). An image requires alt text.</td></tr>
+              <tr><td><code>references</code></td><td>No</td><td>List of <code>title</code> (required), <code>url</code> (http/https), <code>author</code>, <code>publisher</code>, <code>date</code>, <code>accessed</code>, <code>note</code>.</td></tr>
+              <tr><td><code>draft</code></td><td>No</td><td>Defaults to <code>false</code>. Drafts appear only in development, never in production builds.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="writing-markdown">Writing Markdown</h2>
+        <ul>
+          <li>
+            <strong>Internal links are written without the deployment base.</strong> Use
+            <code>[5G SA](/articles/5g-sa/)</code>, <code>[Categories](/categories/)</code> or
+            <code>[Mara Venn](/lore/the-halcyon-reach/mara-venn/)</code>. The build prefixes
+            <code>/zaarchive</code> and validates that every target exists. Links to missing articles or
+            lore records fail the build.
+          </li>
+          <li>
+            <strong>External links</strong> (<code>https://…</code>) automatically receive
+            <code>target="_blank"</code> and <code>rel="noopener noreferrer"</code> plus a small external
+            marker.
+          </li>
+          <li>
+            <strong>Tables</strong> are wrapped in a keyboard-focusable horizontal scroll region. The
+            first row becomes the header; keep cells short.
+          </li>
+          <li>
+            <strong>Code blocks</strong> use fenced syntax highlighting (Shiki, <code>github-dark-default</code>).
+            Add a language, e.g. <code>```ts</code>, and the page adds a copy button automatically.
+          </li>
+          <li>
+            <strong>Table of contents</strong> is generated automatically from <code>##</code> and
+            <code>###</code> headings.
+          </li>
+        </ul>
+
+        <h3 id="images">Illustrations and figures</h3>
+        <p>
+          Put original images in <code>src/assets/images/</code> (WebP recommended). Reference an image in
+          an infobox by filename (<code>image: "network-topology.webp"</code>). For inline figures, use a
+          relative Markdown image with a quoted title — the title becomes the figure caption and the image
+          is lazy-loaded and optimised:
+        </p>
+        <pre><code>{`![Abstract network diagram](../../assets/images/network-topology.webp "Figure 1. Caption text rendered below the image.")`}</code></pre>
+        <p>
+          Only add artwork you created or that is licensed for reuse. The sample illustrations are generated
+          from code by <code>node scripts/generate-assets.mjs</code>.
+        </p>
+
+        <h2 id="categories">Adding categories</h2>
+        <p>
+          Categories are pure data. Each YAML file in <code>src/content/categories/</code> declares one
+          category; its ID is its path relative to that folder, minus the extension. A file at
+          <code>telecommunications/satellite-comms.yaml</code> becomes the nested category
+          <code>telecommunications/satellite-comms</code> and appears automatically on the directory,
+          parent page, article filters and search qualifiers. Counts roll up from children to parents.
+        </p>
+        <pre><code>{categoryExample}</code></pre>
+        <div class="callout">
+          <span class="callout-mark" aria-hidden="true">!</span>
+          <div>
+            <strong>“Fictional Lore” is a real-world category.</strong> It is for essays and guides
+            <em>about</em> fiction. Do not file invented characters or places there — they belong in the
+            separate lore namespace described below.
+          </div>
+        </div>
+
+        <h2 id="fictional-lore">Fictional lore and universes</h2>
+        <p>
+          Fictional material lives in its own namespace under <code>/lore/&lt;universe&gt;/&lt;slug&gt;/</code>.
+          It never enters the article list, sitemap duplicates or surface-level search mixing: every record
+          is indexed with <code>fiction: true</code>, shown with a visible “Fictional record” banner, and
+          grouped by universe and entity type.
+        </p>
+        <h3 id="universe-manifest">1. Declare a universe</h3>
+        <pre><code>{universeExample}</code></pre>
+        <h3 id="lore-record">2. Add lore records</h3>
+        <p>
+          The folder name under <code>src/content/lore/</code> must equal the <code>universe</code>{' '}
+          frontmatter value. Relationships, timeline entry links and related slugs are validated against the
+          same universe. Structured data — typed relationships, timelines, aliases — flows automatically
+          into the universe page, aggregated timeline, backlinks, <code>graph.json</code> and the search
+          index.
+        </p>
+        <pre><code>{loreExample}</code></pre>
+
+        <h2 id="data-endpoints">Machine-readable output</h2>
+        <p>
+          You never edit generated data by hand. Every build regenerates:
+        </p>
+        <ul>
+          <li><a href={withBase('/llms.txt')}><code>/llms.txt</code></a> — Markdown map for language models.</li>
+          <li><a href={withBase('/archive-index.json')}><code>/archive-index.json</code></a> — full archive metadata, backlinks and stats.</li>
+          <li><a href={withBase('/search-index.json')}><code>/search-index.json</code></a> — MiniSearch index loaded by the search page.</li>
+          <li><a href={withBase('/graph.json')}><code>/graph.json</code></a> — nodes and typed edges.</li>
+          <li><code>/articles/&lt;slug&gt;.md</code> and <code>/lore/&lt;universe&gt;/&lt;slug&gt;.md</code> — raw Markdown twins of every record.</li>
+          <li><a href={withBase('/sitemap.xml')}><code>/sitemap.xml</code></a> and <a href={withBase('/robots.txt')}><code>/robots.txt</code></a>.</li>
+        </ul>
+
+        <h2 id="local-commands">Local commands</h2>
+        <pre><code>{runCommands}</code></pre>
+
+        <h2 id="review-checklist">Review checklist</h2>
+        <ul>
+          <li><strong>Accuracy:</strong> real-world claims are correct, dated where relevant, and backed by references. Do not copy Wikipedia or other copyrighted text; paraphrase and cite.</li>
+          <li><strong>Separation of fact and fiction:</strong> invented material goes in <code>/lore/</code> with a universe manifest and clearly fictional dates and sources.</li>
+          <li><strong>Links:</strong> internal links are base-less root paths and point to records that exist. External links use stable URLs.</li>
+          <li><strong>Metadata:</strong> slugs are lowercase kebab-case; titles are clear; descriptions are 20–360 characters; tags are sensible and reusable.</li>
+          <li><strong>Images:</strong> original or properly licensed, with meaningful alt text.</li>
+          <li><strong>Checks:</strong> <code>npm run build</code>, <code>npm test</code>, <code>npm run test:e2e</code> (after <code>npx playwright install chromium</code>) and <code>npm run verify:links</code> pass.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,105 @@
+---
+import { withBase } from '../lib/url';
+import BrandMark from './BrandMark.astro';
+
+export type NavKey = 'articles' | 'categories' | 'lore' | 'contribute' | 'search';
+
+interface Props {
+  active?: NavKey | '';
+}
+
+const { active = '' } = Astro.props;
+
+const navItems: { key: NavKey; label: string; href: string }[] = [
+  { key: 'articles', label: 'Articles', href: withBase('/articles/') },
+  { key: 'categories', label: 'Categories', href: withBase('/categories/') },
+  { key: 'lore', label: 'Lore', href: withBase('/lore/') },
+  { key: 'contribute', label: 'Contribute', href: withBase('/contribute/') },
+];
+
+const searchAction = withBase('/search/');
+const homeUrl = withBase('/');
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={homeUrl} aria-label="ZAARCHIVE home">
+      <span class="brand-mark" aria-hidden="true"><BrandMark /></span>
+      <span class="brand-text">ZA<span>ARCHIVE</span></span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      {
+        navItems.map((item) => (
+          <a
+            class="nav-link"
+            href={item.href}
+            aria-current={active === item.key ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <div class="mobile-menu-extra">
+        <form class="header-search" action={searchAction} method="get" role="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+            <path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <label class="visually-hidden" for="mobile-site-search">Search ZAARCHIVE</label>
+          <input
+            id="mobile-site-search"
+            type="search"
+            name="q"
+            placeholder="Search the archive…"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+        </form>
+        <a
+          class="nav-link"
+          href={searchAction}
+          aria-current={active === 'search' ? 'page' : undefined}
+          style="margin-top: 6px;"
+        >
+          Search &amp; Wikipedia
+        </a>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <form
+        class="header-search header-search-desktop"
+        action={searchAction}
+        method="get"
+        role="search"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+          <path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <label class="visually-hidden" for="site-search">Search ZAARCHIVE</label>
+        <input
+          id="site-search"
+          type="search"
+          name="q"
+          placeholder="Search archive…"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+      </form>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-controls="site-nav"
+        aria-expanded="false"
+        data-menu-toggle
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,58 @@
+---
+import type { ArchiveArticle } from '../lib/archive';
+import { formatDate } from '../lib/url';
+import TagList from './TagList.astro';
+
+interface Props {
+  article: ArchiveArticle;
+  showTags?: boolean;
+}
+
+const { article, showTags = false } = Astro.props;
+
+function normalize(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+const searchText = normalize(
+  `${article.title} ${article.description} ${article.tags.join(' ')} ${article.categoryLabel} ${article.typeLabel}`,
+);
+---
+
+<article
+  class="record-card"
+  data-article-card
+  data-category={article.categoryId}
+  data-root-category={article.categoryId.split('/')[0]}
+  data-type={article.type}
+  data-search={searchText}
+>
+  <span class="record-glyph" aria-hidden="true">{article.category.glyph}</span>
+  <div class="record-body">
+    <div class="record-meta">
+      <span class="is-green">{article.categoryLabel}</span>
+      <span class="sep">/</span>
+      <span>{article.typeLabel}</span>
+      <span class="sep">/</span>
+      <span>{article.readingMinutes} min read</span>
+    </div>
+    <h3 class="record-title">
+      <a class="record-link" href={article.url}>{article.title}</a>
+    </h3>
+    <p class="record-desc">{article.description}</p>
+    {
+      showTags && article.tags.length > 0 && (
+        <div class="record-tags">
+          <TagList tags={article.tags.slice(0, 4)} label={`Tags for ${article.title}`} />
+        </div>
+      )
+    }
+  </div>
+  <div class="record-side">
+    <span>{formatDate(article.updated)}</span>
+    <span class="record-arrow" aria-hidden="true">→</span>
+  </div>
+</article>

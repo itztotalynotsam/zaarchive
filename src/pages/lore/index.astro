@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import UniverseCard from '../../components/UniverseCard.astro';
+import { getArchive } from '../../lib/archive';
+import { ENTITY_TYPE_ORDER, ENTITY_TYPE_PLURALS } from '../../lib/labels';
+import { absoluteUrl, withBase } from '../../lib/url';
+
+const archive = await getArchive();
+const { universes, lore } = archive;
+
+const typeCounts = ENTITY_TYPE_ORDER.map((type) => ({
+  type,
+  label: ENTITY_TYPE_PLURALS[type],
+  count: lore.filter((record) => record.entityType === type).length,
+})).filter((item) => item.count > 0);
+
+const timelineCount = lore.reduce((total, record) => total + record.timeline.length, 0);
+const relationshipCount = lore.reduce((total, record) => total + record.relationships.length, 0);
+const aliasCount = lore.reduce((total, record) => total + record.aliases.length, 0);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Fictional lore — ZAARCHIVE',
+  description:
+    'A separate, clearly labelled namespace for invented worlds: universes, characters, factions, places, events, timelines and the relationships between them.',
+  url: absoluteUrl('/lore/'),
+  isPartOf: { '@type': 'WebSite', name: 'ZAARCHIVE', url: absoluteUrl('/') },
+  hasPart: universes.map((universe) => ({
+    '@type': 'CreativeWorkSeries',
+    name: universe.name,
+    url: absoluteUrl(universe.path),
+  })),
+};
+---
+
+<BaseLayout
+  title="Fictional Lore"
+  description="Explore the fictional side of ZAARCHIVE: a separate namespace of invented universes, typed entities, relationships and timelines — every record clearly marked as fiction."
+  canonicalPath="/lore/"
+  active="lore"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: withBase('/') }, { label: 'Fictional lore' }]} />
+
+    <header class="page-head">
+      <p class="eyebrow">Separate namespace · clearly labelled fiction</p>
+      <h1 class="page-title">Fictional <span class="accent">lore</span></h1>
+      <p class="page-lede">
+        Invented worlds, kept honest. Every record here belongs to a named universe, is typed — character,
+        faction, place, event, item, concept or timeline — and links to the others through structured
+        relationships. Lore lives under <code>/lore/&lt;universe&gt;/&lt;slug&gt;/</code>, never in the
+        article namespace, and wears a visible <strong>Fictional record</strong> banner wherever it appears.
+      </p>
+      <div class="page-meta-row">
+        <span class="badge badge-blue">{universes.length} {universes.length === 1 ? 'universe' : 'universes'}</span>
+        <span class="badge badge-blue">{lore.length} fictional records</span>
+        <span class="badge">{typeCounts.length} entity types in use</span>
+        <span class="badge">{timelineCount} timeline events</span>
+        <span class="badge">{relationshipCount} typed relationships</span>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="universes-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Open universes</p>
+          <h2 class="section-title" id="universes-title">Worlds in the archive</h2>
+          <p class="section-desc">
+            Each universe is declared in its own manifest and rendered from the records filed beneath it.
+            Adding a universe means adding one YAML file and at least one lore record.
+          </p>
+        </div>
+      </div>
+
+      <div class="universe-grid">
+        {universes.map((universe) => <UniverseCard universe={universe} />)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="entity-types-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Data model</p>
+          <h2 class="section-title" id="entity-types-title">Typed entities across the archive</h2>
+          <p class="section-desc">
+            Entity types are fixed by the lore schema, so every record is machine-readable as well as
+            readable.
+          </p>
+        </div>
+        <a class="section-link" href={withBase('/graph.json')}>Graph data</a>
+      </div>
+
+      <div class="open-data-grid">
+        {
+          typeCounts.map((item) => (
+            <div class="data-link" style="cursor: default">
+              <code>{item.label}</code>
+              <span>
+                {item.count} {item.count === 1 ? 'record' : 'records'} — {item.type} type in the schema and
+                search index.
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="lore-system-title">
+      <div class="split-grid">
+        <div class="panel panel-flush">
+          <p class="section-kicker">How the lore system works</p>
+          <h2 class="section-title" id="lore-system-title" style="font-size: 1.45rem">
+            Built for future worlds — and future tools
+          </h2>
+          <ul class="steps" style="margin-top: 16px">
+            <li>
+              <strong>Universe manifest.</strong> A YAML file in <code>src/content/universes/</code> names
+              the world, gives it a tagline and optional original artwork.
+            </li>
+            <li>
+              <strong>Typed records.</strong> Markdown files in <code>src/content/lore/&lt;universe&gt;/</code>
+              declare an entity type, aliases, relationships, a timeline and an optional infobox.
+            </li>
+            <li>
+              <strong>Automatic structure.</strong> Grouping, aggregated timelines, relationship links,
+              backlinks and graph edges are generated at build time — no editor required.
+            </li>
+            <li>
+              <strong>Machine-readable.</strong> Lore appears in <code>llms.txt</code>,
+              <code>archive-index.json</code>, <code>graph.json</code> and <code>search-index.json</code> with
+              <code>fiction: true</code>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel panel-flush">
+          <p class="section-kicker">Keeping fiction honest</p>
+          <h2 class="section-title" style="font-size: 1.45rem">Two shelves, two purposes</h2>
+          <p class="page-lede" style="font-size: 0.95rem; margin: 14px 0">
+            <strong>Fictional records</strong> live only under <code>/lore/</code>. They carry the
+            “Fictional record” banner, use in-universe dates from their own calendars and never claim to
+            describe real events. External links, where present, are clearly separate.
+          </p>
+          <p class="page-lede" style="font-size: 0.95rem; margin: 0 0 14px">
+            <strong>The Fictional Lore category</strong> in <a href={withBase('/categories/fictional-lore/')}>the
+            article directory</a> is the opposite: real-world articles <em>about</em> fiction, such as field
+            guides to worldbuilding or histories of shared storytelling.
+          </p>
+          <p style="margin-top: 16px">
+            <a class="btn btn-small" href={withBase('/categories/fictional-lore/')}>Real-world writing about fiction →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {
+      aliasCount > 0 && (
+        <p class="search-hint" style="margin-top: 4px">
+          Tip: lore search also matches aliases — {aliasCount} alternate names are indexed alongside record
+          titles, bodies, timelines and relationships.
+        </p>
+      )
+    }
+  </div>
+</BaseLayout>

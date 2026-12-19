@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
+import { siteConfig } from '../../../site.config.mjs';
+
+const language = siteConfig.wikipedia.language;
+const wikiHome = `https://${language}.wikipedia.org/`;
+---
+
+<BaseLayout
+  title="Search"
+  description="Search ZAARCHIVE locally with partial matches, tags and categories. When nothing matches locally, ZAARCHIVE offers an attributed Wikipedia search fallback — direct Wikipedia search is always available."
+  canonicalPath="/search/"
+  active="search"
+  noindex={false}
+>
+  <div
+    class="wrap search-page"
+    data-search-root
+    data-wiki-language={language}
+    data-wiki-limit={siteConfig.wikipedia.resultLimit}
+  >
+    <header class="page-head">
+      <p class="eyebrow">Local-first · Wikipedia fallback</p>
+      <h1 class="page-title">Search the <span class="accent">archive</span></h1>
+      <p class="page-lede">
+        Search every article and fictional lore record. Results come from a <strong>local index</strong>{' '}
+        built into this static site — partial words, tags, categories and lore aliases all work. If nothing
+        matches locally, you can ask <strong>Wikipedia</strong> from here. Wikipedia results are clearly
+        attributed, open in a new tab, and are never mixed into the archive.
+      </p>
+    </header>
+
+    <div class="search-shell">
+      <form
+        class="search-form search-form-large"
+        action={withBase('/search/')}
+        method="get"
+        role="search"
+        data-search-form
+      >
+        <span class="search-form-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+            <path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <label class="visually-hidden" for="search-input">Search ZAARCHIVE and Wikipedia</label>
+        <input
+          id="search-input"
+          type="search"
+          name="q"
+          placeholder='Try "Orange Slovakia", 5G, aurora, tag:"Funny"…'
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          data-search-input
+        />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+
+      <div class="search-controls">
+        <div class="search-mode" role="group" aria-label="Search mode">
+          <button
+            type="button"
+            class="mode-btn"
+            data-search-mode="local"
+            aria-pressed="true"
+            title="Search ZAARCHIVE first; offer Wikipedia only when nothing matches locally"
+          >
+            Archive + Wikipedia
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            data-search-mode="wiki"
+            aria-pressed="false"
+            title="Skip the local index and search Wikipedia directly"
+          >
+            Wikipedia only
+          </button>
+        </div>
+
+        <a
+          class="search-direct"
+          data-wiki-direct
+          href={wikiHome}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-wiki-direct-label>Search Wikipedia directly</span> ↗
+        </a>
+      </div>
+
+      <div class="search-meta">
+        <p class="search-status" data-search-status role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Local index results -->
+      <section aria-labelledby="local-results-title" data-local-section hidden>
+        <div class="subsection-head" style="margin-top: 18px">
+          <h2 id="local-results-title" data-local-title>Local results</h2>
+          <span>ZAARCHIVE index</span>
+        </div>
+
+        <div class="search-results" data-local-results></div>
+
+        <div class="search-empty" data-local-empty hidden>
+          <p class="search-empty-title">
+            No matching article in ZAARCHIVE. Try searching Wikipedia.
+          </p>
+          <p class="search-empty-note search-empty-cta">
+            Missing from ZAARCHIVE? Consider documenting this topic.
+          </p>
+          <p class="search-empty-note">
+            Every article begins as a Markdown file. Read the
+            <a href={withBase('/contribute/')}>contribution guide</a> to add it to the archive — or use one
+            of the Wikipedia options below.
+          </p>
+          <div class="search-empty-actions">
+            <button type="button" class="btn btn-primary btn-small" data-wiki-trigger>
+              Search Wikipedia
+            </button>
+            <a
+              class="btn btn-small"
+              data-wiki-direct
+              href={wikiHome}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Wikipedia search ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wikipedia fallback / wiki-only results -->
+      <section class="wiki-panel" aria-labelledby="wiki-title" data-wiki-panel hidden aria-busy="false">
+        <div class="wiki-head">
+          <p class="wiki-attribution">
+            <strong id="wiki-title">Wikipedia results</strong>
+            Live search of Wikipedia, the free encyclopedia, via its public API. Results are not part of
+            ZAARCHIVE and open on wikipedia.org in a new tab.
+          </p>
+        </div>
+
+        <div class="wiki-body" data-wiki-body>
+          <div class="wiki-loading" data-wiki-loading hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Searching Wikipedia…</span>
+          </div>
+
+          <div class="wiki-error" data-wiki-error hidden>
+            <p>
+              Wikipedia could not be reached right now — the request failed or was blocked by your network.
+              You can still search directly on Wikipedia.
+            </p>
+            <p style="margin-top: 6px">
+              <a
+                data-wiki-direct
+                href={wikiHome}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Search Wikipedia directly ↗
+              </a>
+            </p>
+          </div>
+
+          <div data-wiki-results></div>
+
+          <div class="wiki-error" data-wiki-none hidden>
+            <p>Wikipedia returned no results for this query. Try fewer or different keywords.</p>
+            <p style="margin-top: 6px">
+              <a
+                data-wiki-direct
+                href={wikiHome}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Wikipedia search directly ↗
+              </a>
+            </p>
+          </div>
+
+          <div class="wiki-foot">
+            <p>
+              <strong>Attribution:</strong> results and snippets come from{' '}
+              <a href={`https://${language}.wikipedia.org/`} target="_blank" rel="noopener noreferrer">Wikipedia, the free encyclopedia</a>.{' '}
+              Text is available under the{' '}
+              <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Creative Commons Attribution-ShareAlike 4.0 License</a>.{' '}
+              Your browser queries the public Wikipedia API directly; ZAARCHIVE does not proxy, store or
+              merge these results.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Idle / empty query prompt -->
+      <div data-search-idle>
+        <div class="search-empty">
+          <p class="search-empty-title">Type a word, a phrase or a qualifier to begin.</p>
+          <p class="search-empty-note">
+            Search looks at titles, descriptions, tags, categories and full article or lore text. Partial
+            words are matched as prefixes, minor typos are tolerated, and multiple words must all match.
+          </p>
+        </div>
+
+        <div class="search-hints">
+          <div class="search-hint-card">
+            <h2>Query tips</h2>
+            <ul>
+              <li>Plain words combine with AND: <code>orange slovakia</code> finds records containing both.</li>
+              <li>Partial words and small typos work: <code>auror</code> finds “aurora”, <code>slovk</code> finds “Slovak”, <code>debuging</code> finds “debugging”.</li>
+              <li>Filter by tag: <code>tag:"Internet Folklore"</code> or <code>tag:funny</code>.</li>
+              <li>Filter by category: <code>category:"Telecommunications"</code> or <code>category:"Mobile Networks"</code>.</li>
+              <li>Combine freely: <code>category:"Internet Folklore" tag:"Memes"</code> lists matching records.</li>
+              <li>Lore aliases are searchable too — try <code>Left-Handed Cartographer</code>.</li>
+            </ul>
+          </div>
+
+          <div class="search-hint-card">
+            <h2>Local first, Wikipedia second</h2>
+            <p>
+              The archive search index is downloaded once when you open this page and searched entirely in
+              your browser. Wikipedia is contacted only when you choose “Wikipedia only” or when the local
+              index returns no matches. Nothing is merged: every Wikipedia result is labelled, attributed
+              and opens in a new tab.
+            </p>
+            <p style="margin-top: 10px">
+              Direct Wikipedia search is always one click away, even when local results are found.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="callout" style="margin-top: 20px">
+          <span class="callout-mark" aria-hidden="true">!</span>
+          <div>
+            Local archive search needs JavaScript to load the index in your browser. Without it, submit the
+            form to open this page with <code>?q=</code> in the URL, or use
+            <a href={wikiHome} target="_blank" rel="noopener noreferrer">Wikipedia’s own search</a> directly.
+          </div>
+        </div>
+      </noscript>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/search-page';
+</script>

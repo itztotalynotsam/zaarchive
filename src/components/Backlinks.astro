@@ -1,0 +1,36 @@
+---
+import type { LinkedRecord } from '../lib/archive';
+
+interface Props {
+  records: LinkedRecord[];
+}
+
+const { records } = Astro.props;
+---
+
+<section class="extras-block" aria-labelledby="backlinks-title">
+  <div class="extras-head">
+    <h2 class="extras-title" id="backlinks-title">
+      Backlinks <span class="extras-count">{records.length} incoming</span>
+    </h2>
+  </div>
+  {
+    records.length > 0 ? (
+      <ul class="backlink-list">
+        {records.map((record) => (
+          <li>
+            <a href={record.url}>
+              <span class="kind">{record.kind === 'lore' ? 'Fictional record' : 'Article'}</span>
+              {record.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="backlink-empty">
+        No other record links here yet. Incoming links are counted automatically from Markdown links in
+        article and lore bodies.
+      </p>
+    )
+  }
+</section>

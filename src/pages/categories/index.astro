@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getArchive } from '../../lib/archive';
+import { categoryUrl, tagSearchPath, withBase } from '../../lib/url';
+
+const archive = await getArchive();
+const roots = archive.categories.roots;
+const totalCategories = archive.categories.flat.length;
+const nestedCount = totalCategories - roots.length;
+
+const existingTags = new Set(
+  [...archive.articles, ...archive.lore].flatMap((item) => item.tags.map((tag) => tag.toLowerCase())),
+);
+const suggestedTags = [
+  'Telecommunications',
+  'Slovakia',
+  'Mobile Networks',
+  'Internet Folklore',
+  'Funny',
+  'AI',
+  'Science',
+  'Random',
+  'Research',
+].filter((tag) => existingTags.has(tag.toLowerCase()));
+---
+
+<BaseLayout
+  title="Categories"
+  description={`Browse the ZAARCHIVE category directory: ${totalCategories} categories across ${roots.length} top-level shelves, from telecommunications and science to internet folklore, random curiosities and documentation.`}
+  canonicalPath="/categories/"
+  active="categories"
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: withBase('/') }, { label: 'Categories' }]} />
+
+    <header class="page-head">
+      <p class="eyebrow">The directory</p>
+      <h1 class="page-title">Category <span class="accent">directory</span></h1>
+      <p class="page-lede">
+        The shelves of the archive. Every category is declared in a YAML manifest and nested by path, so
+        subcategories can be added without touching the interface. There are <strong>{totalCategories}
+        categories</strong> — {roots.length} top-level and {nestedCount} nested — holding
+        <strong>{archive.stats.articles} articles</strong>.
+      </p>
+    </header>
+
+    <div class="directory-grid">
+      {
+        roots.map((root) => (
+          <section class="directory-block" aria-labelledby={`cat-${root.id}`}>
+            <div class="directory-block-head">
+              <span class="category-glyph" aria-hidden="true">{root.glyph}</span>
+              <h2 id={`cat-${root.id}`}>
+                <a href={categoryUrl(root.id)}>{root.title}</a>
+              </h2>
+              <span class="badge" style="margin-left: auto">
+                {root.articleCount} {root.articleCount === 1 ? 'entry' : 'entries'}
+              </span>
+            </div>
+            <p>{root.description}</p>
+            {root.children.length > 0 ? (
+              <ul class="directory-children" aria-label={`Subcategories of ${root.title}`}>
+                {root.children.map((child) => (
+                  <li>
+                    <a href={categoryUrl(child.id)}>
+                      <span>{child.title}</span>
+                      <span class="count">
+                        {child.articleCount} {child.articleCount === 1 ? 'entry' : 'entries'} · {child.directCount} direct
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p style="margin-bottom: 0">
+                <a class="section-link" href={categoryUrl(root.id)}>Open category</a>
+              </p>
+            )}
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="lore-callout">
+      <p>
+        <strong>Categories are for real-world subjects</strong>
+        The “Fictional Lore” shelf collects real-world writing about fiction, storytelling and worldbuilding.
+        The invented worlds themselves — characters, factions, places and timelines — live in the separate
+        <a href={withBase('/lore/')}>Lore namespace</a> and are clearly labelled as fictional records.
+      </p>
+      <a class="btn btn-small" href={withBase('/lore/')}>Open fictional lore →</a>
+    </div>
+
+    <div class="section">
+      <div class="panel panel-flush">
+        <p class="rail-label" style="margin-top: 0">Browse by tag</p>
+        <p class="page-lede" style="font-size: 0.92rem; margin-bottom: 14px">
+          Tags cut across categories. Each one opens a pre-filled local search.
+        </p>
+        <div class="hero-quick" style="margin-top: 0">
+          {suggestedTags.map((tag) => (
+            <a class="chip" href={withBase(tagSearchPath(tag))}>{tag}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

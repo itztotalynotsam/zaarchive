@@ -1,0 +1,31 @@
+---
+import type { ArchiveArticle } from '../lib/archive';
+
+interface Props {
+  articles: ArchiveArticle[];
+}
+
+const { articles } = Astro.props;
+---
+
+{
+  articles.length > 0 && (
+    <section class="extras-block" aria-labelledby="related-title">
+      <div class="extras-head">
+        <h2 class="extras-title" id="related-title">
+          Related articles <span class="extras-count">{articles.length} selected</span>
+        </h2>
+      </div>
+      <div class="related-grid">
+        {articles.map((article) => (
+          <a class="related-card" href={article.url}>
+            <span class="related-kicker">{article.category.title} · {article.typeLabel}</span>
+            <h3>{article.title}</h3>
+            <p>{article.description}</p>
+            <span class="more">Read article →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}

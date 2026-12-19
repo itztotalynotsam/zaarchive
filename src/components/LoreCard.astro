@@ -1,0 +1,22 @@
+---
+import type { ArchiveLore } from '../lib/archive';
+
+interface Props {
+  record: ArchiveLore;
+  showUniverse?: boolean;
+}
+
+const { record, showUniverse = true } = Astro.props;
+---
+
+<a class="lore-card" href={record.url} data-lore-card>
+  <span class="lore-card-kicker">
+    {record.entityLabel}{showUniverse ? ` · ${record.universeName}` : ''}
+  </span>
+  <h3>{record.title}</h3>
+  <p>{record.description}</p>
+  <span class="lore-card-foot">
+    <span>{record.readingMinutes} min read · {record.updated.replaceAll('-', '.')}</span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </span>
+</a>

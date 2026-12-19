@@ -1,0 +1,323 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AsciiLogo from '../components/AsciiLogo.astro';
+import SearchForm from '../components/SearchForm.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import { getArchive } from '../lib/archive';
+import { absoluteUrl, formatDate, searchUrl, withBase } from '../lib/url';
+import { siteConfig } from '../../site.config.mjs';
+
+const archive = await getArchive();
+const { stats, featured, recentlyAdded, recentlyUpdatedDocs, popularCategories } = archive;
+
+const quickSearches = [
+  { label: 'Orange Slovakia', query: 'Orange Slovakia' },
+  { label: '5G', query: '5G' },
+  { label: 'aurora', query: 'aurora' },
+  { label: 'RISC-V', query: 'RISC-V' },
+  { label: 'funny', query: 'tag:"Funny"' },
+  { label: 'random', query: 'category:"Random"' },
+];
+
+const terminalWave = [
+  '        .:-=+*#%*+=-:.            .:=+*#*+=:.        ',
+  '   .-=+*#%@@@@@@@%#*+=-.     .-=*#%@@@%#*+=.        ',
+  '.:=*#%@@@@@@@@@@@@@@@%#*=-=*#%@@@@@@@@@%#*+=:.     ',
+  '   .:=*#%@@@@@@@@@%#*+=-:.  .-=+*#%@@@%#*+=.       ',
+  '       .:-=+*#*+=-:.            .:-=+*#*+=:.        ',
+].join('\n');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.name,
+    alternateName: 'ZA Archive',
+    url: absoluteUrl('/'),
+    description: siteConfig.description,
+    inLanguage: 'en',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${absoluteUrl('/search/')}?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'ZAARCHIVE',
+    url: absoluteUrl('/'),
+    description: siteConfig.description,
+    isPartOf: { '@type': 'WebSite', url: absoluteUrl('/') },
+  },
+];
+
+const statTiles = [
+  { value: stats.articles, label: 'Articles', suffix: '' },
+  { value: stats.lore, label: 'Lore records', suffix: '' },
+  { value: stats.categories, label: 'Categories', suffix: '' },
+  { value: stats.tags, label: 'Unique tags', suffix: '' },
+];
+---
+
+<BaseLayout
+  title={siteConfig.name}
+  description={siteConfig.description}
+  canonicalPath="/"
+  active=""
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Independent knowledge repository · est. 2026</p>
+          <div class="hero-brand">
+            <AsciiLogo />
+          </div>
+          <p class="hero-lede">
+            <strong>{siteConfig.tagline}</strong> ZAARCHIVE is a calm, static archive for the things worth
+            writing down — telecommunications and infrastructure, science, internet folklore, the odd corners
+            of computing, and <a href={withBase('/lore/')}>explicitly fictional worlds</a>. Search it locally,
+            browse the shelves, or take the raw Markdown with you.
+          </p>
+
+          <div class="hero-search">
+            <SearchForm id="home-search" large placeholder="Search articles, lore, tags… e.g. Orange Slovakia" />
+            <p class="search-hint">
+              Local index first. Narrow results with <code>tag:"Internet Folklore"</code> or
+              <code>category:"Telecommunications"</code>. Nothing local? Ask Wikipedia from the
+              <a href={withBase('/search/')}>search page</a>.
+            </p>
+          </div>
+
+          <div class="hero-quick" aria-label="Quick searches">
+            <span class="hero-quick-label">Try</span>
+            {
+              quickSearches.map((item) => (
+                <a class="chip" href={searchUrl(item.query)}>
+                  {item.label}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="Archive status">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span>archive.status</span>
+              <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-line">
+                <span class="terminal-key">mode</span>
+                <span class="terminal-value is-green">static · read-only</span>
+              </div>
+              <div class="terminal-line">
+                <span class="terminal-key">search</span>
+                <span class="terminal-value">local index → Wikipedia fallback</span>
+              </div>
+              <div class="terminal-line">
+                <span class="terminal-key">backend</span>
+                <span class="terminal-value">none</span>
+              </div>
+              <div class="terminal-line">
+                <span class="terminal-key">trackers</span>
+                <span class="terminal-value">none</span>
+              </div>
+              <div class="terminal-line">
+                <span class="terminal-key">last updated</span>
+                <span class="terminal-value is-blue">{formatDate(stats.lastUpdated)}</span>
+              </div>
+            </div>
+            <pre class="terminal-wave" aria-hidden="true">{terminalWave}</pre>
+            <div class="terminal-foot">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>aurora online · {stats.entries} records indexed locally</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-stats" aria-label="Archive statistics">
+        {
+          statTiles.map((tile) => (
+            <div class="stat-tile">
+              <span class="stat-number">
+                {tile.value}
+                {tile.suffix && <span>{tile.suffix}</span>}
+              </span>
+              <span class="stat-label">{tile.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="popular-categories">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Browse the shelves</p>
+          <h2 class="section-title" id="popular-categories">Popular categories</h2>
+          <p class="section-desc">
+            Categories are data-driven and nest cleanly. Sizes include entries filed in subcategories.
+            There are {stats.categories} categories across {stats.topLevelCategories} top-level shelves.
+          </p>
+        </div>
+        <a class="section-link" href={withBase('/categories/')}>All categories</a>
+      </div>
+
+      <div class="category-grid">
+        {popularCategories.map((node) => <CategoryCard node={node} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-articles">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Start here</p>
+          <h2 class="section-title" id="featured-articles">Featured articles</h2>
+          <p class="section-desc">
+            Hand-picked entry points into the archive — a telecom field guide, the science behind the
+            northern lights, and the story of an egg that briefly broke the internet.
+          </p>
+        </div>
+        <a class="section-link" href={withBase('/articles/')}>All articles</a>
+      </div>
+
+      <div class="featured-grid">
+        {
+          featured.map((article, index) => (
+            <a class="feature-card" href={article.url}>
+              <div class="feature-top">
+                <span class="feature-index">{String(index + 1).padStart(2, '0')} / FEATURED</span>
+                <span class="badge badge-green">{article.category.title}</span>
+              </div>
+              <h3>{article.title}</h3>
+              <p>{article.description}</p>
+              <div class="feature-foot">
+                <span>{article.readingMinutes} min read · updated {formatDate(article.updated)}</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="fresh-records">
+    <div class="wrap">
+      <div class="split-grid">
+        <div>
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Fresh ink</p>
+              <h2 class="section-title" id="fresh-records">Recently added</h2>
+            </div>
+            <a class="section-link" href={withBase('/articles/')}>Archive</a>
+          </div>
+          <div class="panel">
+            <ol class="dated-list">
+              {
+                recentlyAdded.map((article) => (
+                  <li class="dated-item">
+                    <a class="dated-link" href={article.url}>
+                      <span class="dated-date">{formatDate(article.created)}</span>
+                      <span>
+                        <span class="dated-title" style="display:block">{article.title}</span>
+                        <span class="dated-sub" style="display:block">{article.categoryLabel}</span>
+                      </span>
+                      <span class="dated-arrow" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Living documents</p>
+              <h2 class="section-title">Recently updated documentation</h2>
+            </div>
+            <a class="section-link" href={withBase('/articles/')}>Docs</a>
+          </div>
+          <div class="panel">
+            <ol class="dated-list">
+              {
+                recentlyUpdatedDocs.map((article) => (
+                  <li class="dated-item doc-item">
+                    <a class="dated-link" href={article.url}>
+                      <span class="dated-date">{formatDate(article.updated)}</span>
+                      <span>
+                        <span class="doc-badge">{article.typeLabel} · {article.category.title}</span>
+                        <span class="dated-title" style="display:block">{article.title}</span>
+                      </span>
+                      <span class="dated-arrow" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="lore-callout">
+        <p>
+          <strong>Fictional worlds, clearly labelled</strong>
+          Lore records live in their own namespace under <code>/lore/</code>. Every record carries a
+          “Fictional record” banner, belongs to a named universe and links through typed relationships and
+          timelines — so invented history never blurs into the real archive.
+        </p>
+        <a class="btn btn-small" href={withBase('/lore/')}>Explore {stats.universes} {stats.universes === 1 ? 'universe' : 'universes'} →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-data">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">For humans and machines</p>
+          <h2 class="section-title" id="open-data">Open data &amp; AI discovery</h2>
+          <p class="section-desc">
+            Every record has a stable URL and a raw Markdown twin. The whole archive is also published as
+            plain JSON indexes — no API keys, no backend, no tracking.
+          </p>
+        </div>
+        <a class="section-link" href={withBase('/llms.txt')}>llms.txt</a>
+      </div>
+
+      <div class="open-data-grid">
+        <a class="data-link" href={withBase('/llms.txt')}>
+          <code>/llms.txt</code>
+          <span>Concise Markdown map of every record, endpoint and usage note for language models.</span>
+        </a>
+        <a class="data-link" href={withBase('/archive-index.json')}>
+          <code>/archive-index.json</code>
+          <span>Full metadata for articles, lore, categories, universes, links and backlinks.</span>
+        </a>
+        <a class="data-link" href={withBase('/search-index.json')}>
+          <code>/search-index.json</code>
+          <span>Serialized local search index — the same one the browser loads on the search page.</span>
+        </a>
+        <a class="data-link" href={withBase('/graph.json')}>
+          <code>/graph.json</code>
+          <span>Typed knowledge graph of internal links, relationships and category membership.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

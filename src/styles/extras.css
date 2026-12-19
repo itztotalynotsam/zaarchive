@@ -1,0 +1,66 @@
+/* ==========================================================================
+   ZAARCHIVE — small additions shared by pages
+   ========================================================================== */
+
+.backlink-empty {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: rgba(9, 17, 27, 0.5);
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 2em;
+}
+
+.article-tags .rail-label {
+  margin: 0;
+}
+
+.search-empty-cta {
+  color: var(--ink) !important;
+  font-family: var(--font-mono);
+  font-size: 0.84rem !important;
+  letter-spacing: 0.01em;
+}
+
+.search-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.universe-hero.no-figure {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 900px;
+}
+
+.universe-hero.no-figure .page-lede {
+  max-width: 72ch;
+}
+
+.search-empty-title {
+  font-size: 0.98rem;
+}
+
+@media (max-width: 960px) {
+  .universe-hero.no-figure {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .search-empty-actions .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import type { ArchiveUniverse } from '../lib/archive';
+import { getContentImage } from '../lib/images';
+import { ENTITY_TYPE_ORDER, ENTITY_TYPE_PLURALS } from '../lib/labels';
+
+interface Props {
+  universe: ArchiveUniverse;
+}
+
+const { universe } = Astro.props;
+const image = getContentImage(universe.image);
+const typeCounts = ENTITY_TYPE_ORDER.map((type) => ({
+  type,
+  count: universe.entries.filter((entry) => entry.entityType === type).length,
+})).filter((item) => item.count > 0);
+---
+
+<a class="universe-card" href={universe.url}>
+  <div class="universe-card-media">
+    {
+      image && (
+        <Image
+          src={image}
+          alt={universe.imageAlt ?? `${universe.name} illustration`}
+          widths={[360, 720]}
+          sizes="(max-width: 960px) 92vw, 330px"
+          loading="lazy"
+        />
+      )
+    }
+  </div>
+  <div class="universe-card-body">
+    <div class="article-labels" style="margin-bottom: 0">
+      <span class="badge badge-blue">Fictional universe</span>
+      <span class="badge">{universe.glyph} / {universe.entries.length} records</span>
+    </div>
+    <h3>{universe.name}</h3>
+    <p class="universe-tagline">{universe.tagline}</p>
+    <p>{universe.description}</p>
+    <div class="universe-meta">
+      {typeCounts.map((item) => <span class="badge badge-blue">{ENTITY_TYPE_PLURALS[item.type]} · {item.count}</span>)}
+      <span class="badge">Open universe →</span>
+    </div>
+  </div>
+</a>

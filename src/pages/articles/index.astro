@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArchive } from '../../lib/archive';
+import { formatDate, withBase } from '../../lib/url';
+
+const archive = await getArchive();
+const articles = archive.articles;
+const roots = archive.categories.roots;
+const types = [...new Set(articles.map((article) => article.type))];
+const typeLabels = new Map(articles.map((article) => [article.type, article.typeLabel]));
+const lastUpdated = archive.stats.lastUpdated;
+---
+
+<BaseLayout
+  title="Articles"
+  description={`Browse all ${articles.length} articles in ZAARCHIVE — technology, telecommunications, science, internet folklore, random curiosities and documentation.`}
+  canonicalPath="/articles/"
+  active="articles"
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: withBase('/') }, { label: 'Articles' }]} />
+
+    <header class="page-head">
+      <p class="eyebrow">The collection</p>
+      <h1 class="page-title">All <span class="accent">articles</span></h1>
+      <p class="page-lede">
+        <strong>{articles.length} articles</strong> across {archive.stats.categories} categories, last updated
+        {formatDate(lastUpdated)}. Every entry is available as a page and as raw Markdown. Filter the list
+        below, or use the <a href={withBase('/search/')}>full-text search</a> for body text, tags and
+        categories. Looking for invented worlds? Those live in <a href={withBase('/lore/')}>fictional lore</a>.
+      </p>
+      <div class="page-meta-row">
+        <span class="badge badge-green">{articles.length} articles</span>
+        <span class="badge">{archive.stats.documentation} documentation</span>
+        <span class="badge badge-blue">{archive.stats.tags} unique tags</span>
+      </div>
+    </header>
+
+    <div class="filter-bar" role="group" aria-label="Filter articles">
+      <div class="filter-field">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+          <path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <label class="visually-hidden" for="article-filter-query">Filter articles by keyword</label>
+        <input
+          id="article-filter-query"
+          type="search"
+          placeholder="Filter by title, tag, category…"
+          autocomplete="off"
+          data-article-filter
+        />
+      </div>
+
+      <label class="visually-hidden" for="article-filter-category">Filter by category</label>
+      <select id="article-filter-category" class="filter-select" data-article-category>
+        <option value="">All categories</option>
+        {roots.map((root) => <option value={root.id}>{root.title} ({root.articleCount})</option>)}
+      </select>
+
+      <label class="visually-hidden" for="article-filter-type">Filter by type</label>
+      <select id="article-filter-type" class="filter-select" data-article-type>
+        <option value="">All types</option>
+        {types.map((type) => <option value={type}>{typeLabels.get(type) ?? type}</option>)}
+      </select>
+
+      <output class="filter-count" data-article-count aria-live="polite">
+        Showing {articles.length} of {articles.length}
+      </output>
+    </div>
+
+    <div class="record-list" data-article-list>
+      {
+        articles.map((article) => (
+          <div data-article-item>
+            <ArticleCard article={article} showTags />
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="filter-empty" data-article-empty hidden>
+      No articles match those filters. Try clearing them, or <a href={withBase('/search/')}>search the
+      archive and Wikipedia</a>.
+    </p>
+
+    <div class="lore-callout">
+      <p>
+        <strong>Looking for the fictional side?</strong>
+        Lore records are kept in a separate, clearly labelled namespace with typed relationships and
+        timelines — they never appear in the article list above.
+      </p>
+      <a class="btn btn-small" href={withBase('/lore/')}>Browse fictional lore →</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initArticleFilter } from '../../scripts/article-filter';
+  initArticleFilter();
+</script>

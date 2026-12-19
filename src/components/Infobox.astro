@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface InfoboxData {
+  title?: string;
+  image?: string;
+  imageAlt?: string;
+  caption?: string;
+  fields: { label: string; value: string }[];
+}
+
+interface Props {
+  infobox: InfoboxData;
+  title: string;
+  image?: ImageMetadata;
+}
+
+const { infobox, title, image } = Astro.props;
+const fields = infobox.fields ?? [];
+---
+
+<aside class="infobox" aria-label={`${title} infobox`}>
+  <p class="infobox-title">{infobox.title ?? title}</p>
+  {
+    image && (
+      <figure class="infobox-figure">
+        <Image
+          src={image}
+          alt={infobox.imageAlt ?? ''}
+          widths={[320, 640]}
+          sizes="(max-width: 1120px) min(100vw - 4rem, 640px), 304px"
+          loading="lazy"
+        />
+        {infobox.caption && <figcaption>{infobox.caption}</figcaption>}
+      </figure>
+    )
+  }
+  {
+    fields.length > 0 && (
+      <dl class="infobox-fields">
+        {fields.map((field) => (
+          <div class="infobox-row">
+            <dt>{field.label}</dt>
+            <dd>{field.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+</aside>

@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArchive, getCategoryArticles, safeDecodeSlug } from '../../lib/archive';
+import { categoryAncestors } from '../../lib/categories';
+import {
+  absoluteUrl,
+  categoryUrl,
+  formatDate,
+  searchUrl,
+  withBase,
+} from '../../lib/url';
+
+export async function getStaticPaths() {
+  const archive = await getArchive();
+  return archive.categories.flat.map((node) => ({
+    params: { path: node.id },
+    props: { id: node.id },
+  }));
+}
+
+interface Props {
+  id: string;
+}
+
+const { id: rawId } = Astro.props;
+const archive = await getArchive();
+const node = archive.categories.byId.get(safeDecodeSlug(rawId));
+if (!node) throw new Error(`Unknown category: ${rawId}`);
+
+const ancestors = categoryAncestors(archive.categories, node.id);
+const articles = getCategoryArticles(archive, node.id);
+const descendants = node.children;
+const isFictionalLore = node.id === 'fictional-lore';
+const parent = ancestors.at(-1);
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Categories', href: withBase('/categories/') },
+  ...ancestors.map((ancestor) => ({ label: ancestor.title, href: categoryUrl(ancestor.id) })),
+  { label: node.title },
+];
+
+const canonicalPath = `/categories/${node.id}/`;
+const lastUpdated = articles.map((article) => article.updated).sort((a, b) => b.localeCompare(a))[0];
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Categories', item: absoluteUrl('/categories/') },
+    ...ancestors.map((ancestor, index) => ({
+      '@type': 'ListItem',
+      position: index + 3,
+      name: ancestor.title,
+      item: absoluteUrl(`/categories/${ancestor.id}/`),
+    })),
+    {
+      '@type': 'ListItem',
+      position: ancestors.length + 3,
+      name: node.title,
+      item: absoluteUrl(canonicalPath),
+    },
+  ],
+};
+
+const collectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${node.title} — ZAARCHIVE`,
+  description: node.description,
+  url: absoluteUrl(canonicalPath),
+  isPartOf: { '@type': 'WebSite', name: 'ZAARCHIVE', url: absoluteUrl('/') },
+  hasPart: articles.map((article) => ({
+    '@type': 'Article',
+    headline: article.title,
+    url: absoluteUrl(`/articles/${article.slug}/`),
+  })),
+};
+---
+
+<BaseLayout
+  title={`${node.title} — Category`}
+  description={`${node.description} Browse ${articles.length} ${articles.length === 1 ? 'article' : 'articles'} in the ${node.title} category on ZAARCHIVE.`}
+  canonicalPath={canonicalPath}
+  active="categories"
+  jsonLd={[collectionJsonLd, breadcrumbJsonLd]}
+>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+
+    <header class="page-head">
+      <div class="article-labels">
+        <span class="category-glyph" aria-hidden="true">{node.glyph}</span>
+        <span class="badge badge-green">Category</span>
+        {node.depth > 0 && <span class="badge badge-blue">Nested · depth {node.depth}</span>}
+        {parent && (
+          <a class="badge" href={categoryUrl(parent.id)}>
+            Parent: {parent.title}
+          </a>
+        )}
+      </div>
+      <h1 class="page-title">{node.title}</h1>
+      <p class="page-lede">{node.description}</p>
+      <div class="page-meta-row">
+        <span class="badge badge-green">
+          {node.articleCount} {node.articleCount === 1 ? 'entry' : 'entries'} in total
+        </span>
+        <span class="badge">{node.directCount} filed directly</span>
+        {descendants.length > 0 && <span class="badge badge-blue">{descendants.length} subcategories</span>}
+        {lastUpdated && <span class="badge">Last updated {formatDate(lastUpdated)}</span>}
+        <a class="badge badge-blue" href={searchUrl(`category:"${node.title}"`)}>
+          Search this category →
+        </a>
+      </div>
+    </header>
+
+    {
+      isFictionalLore && (
+        <div class="lore-callout" style="margin: 0 0 22px">
+          <p>
+            <strong>This shelf is for real-world material about fiction</strong>
+            Guides, essays and histories about invented worlds belong here. Original invented characters,
+            places, factions and timelines are kept separately, with a visible “Fictional record” label.
+          </p>
+          <a class="btn btn-small" href={withBase('/lore/')}>Open fictional lore →</a>
+        </div>
+      )
+    }
+
+    {
+      descendants.length > 0 && (
+        <section class="section" style="padding-top: 6px" aria-labelledby="subcategories-title">
+          <div class="subsection-head">
+            <h2 id="subcategories-title">Subcategories</h2>
+            <span>{descendants.length} nested</span>
+          </div>
+          <div class="child-grid">
+            {descendants.map((child) => (
+              <a class="child-card" href={categoryUrl(child.id)}>
+                <strong>{child.glyph} · {child.title}</strong>
+                <span>{child.description}</span>
+                <em>
+                  {child.articleCount} {child.articleCount === 1 ? 'entry' : 'entries'}
+                  {child.directCount !== child.articleCount ? ` · ${child.directCount} direct` : ''}
+                </em>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section" aria-labelledby="category-entries">
+      <div class="subsection-head">
+        <h2 id="category-entries">
+          {descendants.length > 0 ? 'All entries in this branch' : 'Entries'}
+        </h2>
+        <span>{articles.length} {articles.length === 1 ? 'article' : 'articles'}</span>
+      </div>
+
+      {
+        articles.length > 0 ? (
+          <div class="record-list">
+            {articles.map((article) => (
+              <ArticleCard article={article} showTags />
+            ))}
+          </div>
+        ) : (
+          <div class="empty-state">
+            <p>
+              Nothing is filed in <strong>{node.title}</strong> yet. To add the first article, create a
+              Markdown file in <code>src/content/articles/</code> with <code>category: "{node.id}"</code> in
+              its frontmatter.
+            </p>
+            <p style="margin-top: 10px">
+              <a href={withBase('/contribute/')}>Read the contribution guide</a> or
+              <a href={withBase('/articles/')}>browse every article</a>.
+            </p>
+          </div>
+        )
+      }
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import { tagSearchPath, withBase } from '../lib/url';
+
+interface Props {
+  tags: string[];
+  max?: number;
+  label?: string;
+}
+
+const { tags, max, label = 'Tags' } = Astro.props;
+const shown = typeof max === 'number' ? tags.slice(0, max) : tags;
+---
+
+{
+  shown.length > 0 && (
+    <ul class="tag-list" aria-label={label}>
+      {shown.map((tag) => (
+        <li>
+          <a class="tag" href={withBase(tagSearchPath(tag))}>
+            {tag}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

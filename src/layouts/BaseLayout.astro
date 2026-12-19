@@ -1,0 +1,144 @@
+---
+import '@fontsource-variable/ibm-plex-sans/wght.css';
+import '@fontsource-variable/ibm-plex-sans/wght-italic.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/prose.css';
+import '../styles/responsive.css';
+import '../styles/extras.css';
+import { siteConfig } from '../../site.config.mjs';
+import Aurora from '../components/Aurora.astro';
+import SiteHeader, { type NavKey } from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { BASE_PATH, absoluteUrl, withBase } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Base-less archive path, e.g. "/articles/orange-slovakia/". Derived from the URL when omitted. */
+  canonicalPath?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  active?: NavKey | '';
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  section?: string;
+  tags?: string[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  canonicalPath,
+  image,
+  imageAlt = 'ZAARCHIVE — an independent knowledge repository with an ASCII aurora wordmark.',
+  type = 'website',
+  active = '',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  section,
+  tags = [],
+  jsonLd,
+} = Astro.props;
+
+function stripBase(pathname: string): string {
+  if (!BASE_PATH) return pathname;
+  if (pathname === BASE_PATH || pathname === `${BASE_PATH}/`) return '/';
+  if (pathname.startsWith(`${BASE_PATH}/`)) return pathname.slice(BASE_PATH.length);
+  return pathname;
+}
+
+const path = canonicalPath ?? stripBase(Astro.url.pathname);
+const canonical = absoluteUrl(path);
+const fullTitle = title
+  ? title === siteConfig.name
+    ? `${siteConfig.name} — ${siteConfig.tagline}`
+    : `${title} — ${siteConfig.name}`
+  : `${siteConfig.name} — ${siteConfig.tagline}`;
+const ogImage = image
+  ? /^https?:\/\//i.test(image)
+    ? image
+    : absoluteUrl(image)
+  : absoluteUrl('/og-default.png');
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const safeJsonLd = jsonLdList.map((item) => JSON.stringify(item).replace(/</g, '\\u003c'));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#080D17" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="author" content={siteConfig.author} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link
+      rel="alternate"
+      type="application/json"
+      href={withBase('/archive-index.json')}
+      title="ZAARCHIVE machine-readable index"
+    />
+    <link rel="sitemap" type="application/xml" href={withBase('/sitemap.xml')} />
+
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    {
+      type === 'article' && publishedTime && (
+        <meta property="article:published_time" content={`${publishedTime}T00:00:00Z`} />
+      )
+    }
+    {
+      type === 'article' && modifiedTime && (
+        <meta property="article:modified_time" content={`${modifiedTime}T00:00:00Z`} />
+      )
+    }
+    {section && <meta property="article:section" content={section} />}
+    {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    {
+      safeJsonLd.map((json) => (
+        <script type="application/ld+json" is:inline set:html={json} />
+      ))
+    }
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Aurora />
+    <div class="site-frame">
+      <SiteHeader active={active} />
+      <main id="main-content">
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

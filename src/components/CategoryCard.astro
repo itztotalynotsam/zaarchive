@@ -1,0 +1,37 @@
+---
+import type { CategoryNode } from '../lib/categories';
+import { categoryUrl } from '../lib/url';
+
+interface Props {
+  node: CategoryNode;
+  showChildren?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { node, showChildren = true, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const children = node.children;
+---
+
+<a class="category-card" href={categoryUrl(node.id)}>
+  <span class="category-top">
+    <span class="category-glyph" aria-hidden="true">{node.glyph}</span>
+    <span class="category-count">
+      <strong>{node.articleCount}</strong>
+      {node.articleCount === 1 ? 'entry' : 'entries'}
+    </span>
+  </span>
+  <Heading>{node.title}</Heading>
+  <p>{node.description}</p>
+  {
+    showChildren && children.length > 0 && (
+      <span class="category-children">
+        {children.map((child) => (
+          <span>
+            {child.title} · {child.articleCount}
+          </span>
+        ))}
+      </span>
+    )
+  }
+</a>

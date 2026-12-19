@@ -1,0 +1,365 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Infobox from '../../../../components/Infobox.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import References from '../../../../components/References.astro';
+import Backlinks from '../../../../components/Backlinks.astro';
+import TagList from '../../../../components/TagList.astro';
+import {
+  getArchive,
+  getBacklinks,
+  getRelationshipTargets,
+  type ArchiveLore,
+  type ArchiveUniverse,
+} from '../../../../lib/archive';
+import { getContentImage } from '../../../../lib/images';
+import { graphKey } from '../../../../lib/graph';
+import { absoluteUrl, formatDate, searchUrl, withBase } from '../../../../lib/url';
+import { siteConfig } from '../../../../../site.config.mjs';
+
+export async function getStaticPaths() {
+  const archive = await getArchive();
+  return archive.lore.map((record) => ({
+    params: { universe: record.universeId, slug: record.slug },
+    props: { key: record.id },
+  }));
+}
+
+interface Props {
+  key: string;
+}
+
+const { key } = Astro.props;
+const archive = await getArchive();
+const record = archive.loreByKey.get(key);
+if (!record) throw new Error(`Unknown lore record: ${key}`);
+const universe = archive.universesById.get(record.universeId) as ArchiveUniverse;
+
+const { Content, headings } = await render(record.entry);
+
+const infobox = record.infobox;
+const infoboxImage = getContentImage(infobox?.image);
+const hasInfobox = Boolean(infobox && (infobox.fields.length > 0 || infoboxImage));
+
+const relationshipTargets = getRelationshipTargets(archive, record);
+const incomingRelationships = archive.lore
+  .filter(
+    (other) =>
+      other.universeId === record.universeId &&
+      other.relationships.some((relationship) => relationship.target === record.slug),
+  )
+  .map((other) => ({
+    source: other,
+    relationships: other.relationships.filter((relationship) => relationship.target === record.slug),
+  }));
+
+const relatedRecords = record.related
+  .map((slug) => archive.loreByKey.get(`${record.universeId}/${slug}`))
+  .filter((item): item is ArchiveLore => Boolean(item));
+
+const backlinks = getBacklinks(archive, graphKey('lore', record.id)).filter(
+  (item) => item.key !== graphKey('lore', record.id),
+);
+
+const siblings = universe.entries.filter((entry) => entry.id !== record.id);
+const sameType = siblings.filter((entry) => entry.entityType === record.entityType);
+const otherRecords = (sameType.length >= 2 ? sameType : siblings).slice(0, 6);
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Fictional lore', href: withBase('/lore/') },
+  { label: universe.name, href: universe.url },
+  { label: record.title },
+];
+
+const canonicalPath = `/lore/${record.universeId}/${record.slug}/`;
+const editUrl = `${siteConfig.repoUrl}/blob/main/src/content/lore/${record.universeId}/${record.slug}.md`;
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Fictional lore', item: absoluteUrl('/lore/') },
+    { '@type': 'ListItem', position: 3, name: universe.name, item: absoluteUrl(`/lore/${universe.id}/`) },
+    {
+      '@type': 'ListItem',
+      position: 4,
+      name: record.title,
+      item: absoluteUrl(canonicalPath),
+    },
+  ],
+};
+
+const recordJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: record.title,
+  headline: record.title,
+  description: record.description,
+  url: absoluteUrl(canonicalPath),
+  mainEntityOfPage: absoluteUrl(canonicalPath),
+  datePublished: record.created,
+  dateModified: record.updated,
+  inLanguage: 'en',
+  genre: 'Fictional record',
+  keywords: [...record.tags, ...record.aliases],
+  isPartOf: {
+    '@type': 'CreativeWorkSeries',
+    name: universe.name,
+    url: absoluteUrl(`/lore/${universe.id}/`),
+    genre: 'Fictional universe',
+  },
+  author: { '@type': 'Organization', name: siteConfig.author, url: absoluteUrl('/') },
+  publisher: { '@type': 'Organization', name: siteConfig.name, url: absoluteUrl('/') },
+};
+
+const timelineAnchor = 'timeline-title';
+const hasRelationships = relationshipTargets.length > 0 || incomingRelationships.length > 0;
+const hasTimeline = record.timeline.length > 0;
+const hasReferences = record.references.length > 0;
+---
+
+<BaseLayout
+  title={`${record.title} — ${universe.name}`}
+  description={record.description}
+  canonicalPath={canonicalPath}
+  active="lore"
+  type="article"
+  publishedTime={record.created}
+  modifiedTime={record.updated}
+  section="Fictional lore"
+  tags={record.tags}
+  jsonLd={[recordJsonLd, breadcrumbJsonLd]}
+>
+  <div class="wrap lore-record">
+    <Breadcrumbs items={crumbs} />
+
+    <header class="article-head">
+      <div class="article-labels">
+        <span class="badge badge-blue">Fictional record</span>
+        <span class="badge badge-blue">{record.entityLabel}</span>
+        <a class="badge" href={universe.url}>{universe.name}</a>
+        <span class="badge">{universe.glyph}</span>
+      </div>
+
+      <h1 class="article-title">{record.title}</h1>
+      <p class="article-description">{record.description}</p>
+
+      <div class="article-meta">
+        <span class="meta-item">Universe <a href={universe.url}>{universe.name}</a></span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="meta-item">Type <strong>{record.entityLabel}</strong></span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="meta-item">
+          Updated <strong>{formatDate(record.updated, 'long')}</strong>
+        </span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="meta-item"><strong>{record.readingMinutes} min</strong> read</span>
+        {record.aliases.length > 0 && (
+          <>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span class="meta-item">Also known as <strong>{record.aliases.join(', ')}</strong></span>
+          </>
+        )}
+      </div>
+    </header>
+
+    <div class="lore-banner">
+      <span class="lore-banner-mark" aria-hidden="true">◈</span>
+      <div>
+        <strong>Fictional record · {universe.name}</strong>
+        This entry describes an invented {record.entityLabel.toLowerCase()} from a fictional universe. Any
+        dates, organisations, sources or events named here are part of the fiction and not claims about the
+        real world. <a href={withBase('/lore/')}>Learn how fictional records are kept separate</a>.
+      </div>
+    </div>
+
+    <div class="article-layout">
+      <article class="article-main">
+        {
+          hasInfobox && infobox && (
+            <div class="infobox-mobile">
+              <Infobox infobox={infobox} title={record.title} image={infoboxImage} />
+            </div>
+          )
+        }
+
+        <TableOfContents headings={headings} mobile />
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          hasRelationships && (
+            <section class="record-block" aria-labelledby="relationships-title">
+              <h2 class="record-block-title" id="relationships-title">Relationships</h2>
+              {relationshipTargets.length > 0 && (
+                <>
+                  <p class="record-block-note">Typed connections declared on this record in the lore graph.</p>
+                  <ul class="relations-list">
+                    {relationshipTargets.map(({ relationship, target }) => (
+                      <li class="relation-item">
+                        <span class="relation-type">{relationship.type}</span>
+                        <a class="relation-target" href={target.url}>{target.title}</a>
+                        <span class="relation-target-kind">{target.entityLabel}</span>
+                        {relationship.description && (
+                          <p class="relation-desc">{relationship.description}</p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {incomingRelationships.length > 0 && (
+                <div style="margin-top: 18px">
+                  <p class="record-block-note" style="margin: 0 0 10px">
+                    Incoming connections declared by other records:
+                  </p>
+                  <ul class="relations-list">
+                    {incomingRelationships.map(({ source, relationships }) =>
+                      relationships.map((relationship) => (
+                        <li class="relation-item">
+                          <span class="relation-type">{relationship.type} ←</span>
+                          <a class="relation-target" href={source.url}>{source.title}</a>
+                          <span class="relation-target-kind">{source.entityLabel}</span>
+                          {relationship.description && (
+                            <p class="relation-desc">{relationship.description}</p>
+                          )}
+                        </li>
+                      )),
+                    )}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )
+        }
+
+        {
+          hasTimeline && (
+            <section class="record-block" aria-labelledby={timelineAnchor}>
+              <h2 class="record-block-title" id={timelineAnchor}>Timeline</h2>
+              <p class="record-block-note">
+                Dated events in the record’s own fictional chronology. Linked titles open the related record.
+              </p>
+              <ol class="timeline">
+                {record.timeline.map((item) => {
+                  const target = item.entry
+                    ? archive.loreByKey.get(`${record.universeId}/${item.entry}`)
+                    : undefined;
+                  return (
+                    <li>
+                      <p class="timeline-date">{item.date}</p>
+                      <p class="timeline-title">
+                        {target ? <a href={target.url}>{item.title}</a> : item.title}
+                      </p>
+                      {item.description && <p class="timeline-desc">{item.description}</p>}
+                      {target && (
+                        <p class="timeline-desc" style="margin-top: 4px">
+                          <span class="relation-target-kind">Related record: {target.title}</span>
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          )
+        }
+
+        {hasReferences && <References references={record.references} fiction />}
+
+        <div class="article-tags">
+          <span class="rail-label">Tags</span>
+          <TagList tags={record.tags} label={`Tags for ${record.title}`} />
+        </div>
+
+        <footer class="article-end">
+          <span>
+            Fictional record <code>{record.id}</code> · {universe.name}
+          </span>
+          <span class="article-end-links">
+            <a href={record.rawUrl}>Raw Markdown</a>
+            <a href={universe.url}>Universe</a>
+            <a href={editUrl} target="_blank" rel="noopener noreferrer">Suggest an edit</a>
+          </span>
+        </footer>
+      </article>
+
+      <aside class="article-rail" aria-label="Record tools">
+        {hasInfobox && infobox && <Infobox infobox={infobox} title={record.title} image={infoboxImage} />}
+        <TableOfContents headings={headings} />
+
+        <div class="rail-links">
+          <p class="rail-label">Fictional record</p>
+          <a class="rail-link" href={universe.url}>
+            Universe <span>{universe.name}</span>
+          </a>
+          <a class="rail-link" href={record.rawUrl}>
+            Raw file <span>{record.slug}.md</span>
+          </a>
+          <a class="rail-link" href={searchUrl(`category:"${universe.name}"`)}>
+            In search <span>{universe.name}</span>
+          </a>
+          <a class="rail-link" href={editUrl} target="_blank" rel="noopener noreferrer">
+            Contribute <span>Edit on GitHub ↗</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="article-extras">
+      {
+        relatedRecords.length > 0 && (
+          <section class="extras-block" aria-labelledby="related-title">
+            <div class="extras-head">
+              <h2 class="extras-title" id="related-title">
+                Related records <span class="extras-count">{relatedRecords.length} in {universe.name}</span>
+              </h2>
+            </div>
+            <div class="related-grid">
+              {relatedRecords.map((related) => (
+                <a class="related-card is-lore" href={related.url}>
+                  <span class="related-kicker">{related.entityLabel} · {universe.name}</span>
+                  <h3>{related.title}</h3>
+                  <p>{related.description}</p>
+                  <span class="more">Open record →</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        otherRecords.length > 0 && (
+          <section class="extras-block" aria-labelledby="more-universe-title">
+            <div class="extras-head">
+              <h2 class="extras-title" id="more-universe-title">
+                More from {universe.name}
+                <span class="extras-count">{universe.entries.length} records total</span>
+              </h2>
+              <a class="section-link" href={universe.url}>Universe</a>
+            </div>
+            <div class="related-grid">
+              {otherRecords.map((other) => (
+                <a class="related-card is-lore" href={other.url}>
+                  <span class="related-kicker">{other.entityLabel}</span>
+                  <h3>{other.title}</h3>
+                  <p>{other.description}</p>
+                  <span class="more">Open record →</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <Backlinks records={backlinks} />
+    </div>
+  </div>
+</BaseLayout>

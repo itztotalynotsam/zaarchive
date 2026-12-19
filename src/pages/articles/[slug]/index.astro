@@ -1,0 +1,218 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Infobox from '../../../components/Infobox.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import References from '../../../components/References.astro';
+import RelatedArticles from '../../../components/RelatedArticles.astro';
+import Backlinks from '../../../components/Backlinks.astro';
+import TagList from '../../../components/TagList.astro';
+import {
+  getArchive,
+  getBacklinks,
+  getRelatedArticles,
+} from '../../../lib/archive';
+import { getContentImage } from '../../../lib/images';
+import { graphKey } from '../../../lib/graph';
+import { absoluteUrl, categoryUrl, formatDate, searchUrl, withBase } from '../../../lib/url';
+import { siteConfig } from '../../../../site.config.mjs';
+
+export async function getStaticPaths() {
+  const archive = await getArchive();
+  return archive.articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { slug: article.slug },
+  }));
+}
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const archive = await getArchive();
+const article = archive.articlesBySlug.get(slug);
+if (!article) throw new Error(`Unknown article slug: ${slug}`);
+
+const { Content, headings } = await render(article.entry);
+const related = getRelatedArticles(archive, article);
+const backlinks = getBacklinks(archive, graphKey('article', article.slug)).filter(
+  (record) => record.key !== graphKey('article', article.slug),
+);
+const infobox = article.infobox;
+const infoboxImage = getContentImage(infobox?.image);
+const hasInfobox = Boolean(infobox && (infobox.fields.length > 0 || infoboxImage));
+
+const categoryIds = article.categoryId
+  .split('/')
+  .map((_, index, parts) => parts.slice(0, index + 1).join('/'));
+const displayCategoryIds = [...categoryIds].reverse();
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Articles', href: withBase('/articles/') },
+  ...article.categoryTitles.map((title, index) => ({
+    label: title,
+    href: categoryUrl(categoryIds[index]),
+  })),
+  { label: article.title },
+];
+
+const canonicalPath = `/articles/${article.slug}/`;
+const editUrl = `${siteConfig.repoUrl}/blob/main/src/content/articles/${article.slug}.md`;
+const hasReferences = article.references.length > 0;
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((crumb, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: crumb.label,
+    ...(crumb.href ? { item: absoluteUrl(canonicalPathFor(crumb.href)) } : {}),
+  })),
+};
+
+function canonicalPathFor(href: string): string {
+  const base = siteConfig.base.replace(/\/+$/, '');
+  if (base && href.startsWith(`${base}/`)) return href.slice(base.length);
+  return href;
+}
+
+const articleJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': article.type === 'research' ? 'ScholarlyArticle' : article.type === 'note' ? 'CreativeWork' : 'Article',
+  headline: article.title,
+  name: article.title,
+  description: article.description,
+  abstract: article.description,
+  url: absoluteUrl(canonicalPath),
+  mainEntityOfPage: absoluteUrl(canonicalPath),
+  datePublished: article.created,
+  dateModified: article.updated,
+  inLanguage: 'en',
+  articleSection: article.categoryLabel,
+  keywords: article.tags,
+  wordCount: article.wordCount,
+  timeRequired: `PT${article.readingMinutes}M`,
+  author: { '@type': 'Organization', name: siteConfig.author, url: absoluteUrl('/') },
+  publisher: { '@type': 'Organization', name: siteConfig.name, url: absoluteUrl('/') },
+  image: absoluteUrl('/og-default.png'),
+  isPartOf: {
+    '@type': 'WebSite',
+    name: siteConfig.name,
+    url: absoluteUrl('/'),
+  },
+};
+
+const metaDescription = article.description;
+---
+
+<BaseLayout
+  title={article.title}
+  description={metaDescription}
+  canonicalPath={canonicalPath}
+  active="articles"
+  type="article"
+  publishedTime={article.created}
+  modifiedTime={article.updated}
+  section={article.categoryLabel}
+  tags={article.tags}
+  jsonLd={[articleJsonLd, breadcrumbJsonLd]}
+>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+
+    <header class="article-head">
+      <div class="article-labels">
+        {
+          displayCategoryIds.map((id, index) => (
+            <a class="badge badge-green" href={categoryUrl(id)}>
+              {article.categoryTitles[article.categoryTitles.length - 1 - index]}
+            </a>
+          ))
+        }
+        <span class="badge badge-blue">{article.typeLabel}</span>
+        {article.featured && <span class="badge">Featured</span>}
+      </div>
+
+      <h1 class="article-title">{article.title}</h1>
+      <p class="article-description">{article.description}</p>
+
+      <div class="article-meta">
+        <span class="meta-item">Published <strong>{formatDate(article.created, 'long')}</strong></span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="meta-item">
+          Updated <strong>{formatDate(article.updated, 'long')}</strong>
+        </span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="meta-item"><strong>{article.readingMinutes} min</strong> read</span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="meta-item"><strong>{article.wordCount.toLocaleString('en-GB')}</strong> words</span>
+      </div>
+    </header>
+
+    <div class="article-layout">
+      <article class="article-main" data-article-body>
+        {
+          hasInfobox && infobox && (
+            <div class="infobox-mobile">
+              <Infobox infobox={infobox} title={article.title} image={infoboxImage} />
+            </div>
+          )
+        }
+
+        <TableOfContents headings={headings} mobile />
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {hasReferences && <References references={article.references} />}
+
+        <div class="article-tags">
+          <span class="rail-label">Tags</span>
+          <TagList tags={article.tags} label={`Tags for ${article.title}`} />
+        </div>
+
+        <footer class="article-end">
+          <span>
+            Article <code>{article.slug}</code> · updated {formatDate(article.updated)}
+          </span>
+          <span class="article-end-links">
+            <a href={article.rawUrl}>Raw Markdown</a>
+            <a href={searchUrl(`tag:"${article.tags[0]}"`)}>More like this</a>
+            <a href={editUrl} target="_blank" rel="noopener noreferrer">Suggest an edit</a>
+          </span>
+        </footer>
+      </article>
+
+      <aside class="article-rail" aria-label="Article tools">
+        {hasInfobox && infobox && <Infobox infobox={infobox} title={article.title} image={infoboxImage} />}
+        <TableOfContents headings={headings} />
+
+        <div class="rail-links">
+          <p class="rail-label">Record</p>
+          <a class="rail-link" href={categoryUrl(article.categoryId)}>
+            Category <span>{article.category.title}</span>
+          </a>
+          <a class="rail-link" href={article.rawUrl}>
+            Raw file <span>{article.slug}.md</span>
+          </a>
+          <a class="rail-link" href={searchUrl(`category:"${article.category.title}"`)}>
+            In search <span>{article.category.title}</span>
+          </a>
+          <a class="rail-link" href={editUrl} target="_blank" rel="noopener noreferrer">
+            Contribute <span>Edit on GitHub ↗</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="article-extras">
+      <RelatedArticles articles={related} />
+      <Backlinks records={backlinks} />
+    </div>
+  </div>
+</BaseLayout>

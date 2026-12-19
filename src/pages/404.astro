@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchForm from '../components/SearchForm.astro';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you were looking for is not in the ZAARCHIVE. Try searching the archive or browse the categories, articles and fictional lore."
+  canonicalPath="/404.html"
+  noindex
+>
+  <div class="wrap">
+    <div class="error-page">
+      <div>
+        <p class="error-code" aria-hidden="true">404</p>
+        <h1>This shelf is empty</h1>
+        <p>
+          The record you asked for isn’t here — it may have been renamed, moved, or never written. Every
+          permanent URL in ZAARCHIVE is lowercase kebab-case, so check the spelling, or search the archive
+          and Wikipedia below.
+        </p>
+        <div class="error-search">
+          <SearchForm id="notfound-search" placeholder="Search articles, lore, tags…" />
+        </div>
+        <div class="error-actions">
+          <a class="btn btn-primary" href={withBase('/')}>Back to the archive</a>
+          <a class="btn" href={withBase('/articles/')}>All articles</a>
+          <a class="btn" href={withBase('/categories/')}>Categories</a>
+          <a class="btn" href={withBase('/lore/')}>Fictional lore</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

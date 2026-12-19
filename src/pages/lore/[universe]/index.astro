@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import LoreCard from '../../../components/LoreCard.astro';
+import { getArchive, type ArchiveLore, type TimelineEntry } from '../../../lib/archive';
+import { getContentImage } from '../../../lib/images';
+import { ENTITY_TYPE_ORDER, ENTITY_TYPE_PLURALS } from '../../../lib/labels';
+import { absoluteUrl, withBase } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const archive = await getArchive();
+  return archive.universes.map((universe) => ({
+    params: { universe: universe.id },
+    props: { id: universe.id },
+  }));
+}
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const archive = await getArchive();
+const universe = archive.universesById.get(id);
+if (!universe) throw new Error(`Unknown universe: ${id}`);
+
+const image = getContentImage(universe.image);
+
+interface FlatTimelineItem extends TimelineEntry {
+  record: ArchiveLore;
+  target?: ArchiveLore;
+}
+
+function timelineYear(date: string): number {
+  const match = /^-?\d+(?:\.\d+)?/.exec(date.trim());
+  return match ? Number.parseFloat(match[0]) : Number.POSITIVE_INFINITY;
+}
+
+const timelineItems: FlatTimelineItem[] = universe.entries
+  .flatMap((record) =>
+    record.timeline.map((item) => ({
+      ...item,
+      record,
+      target: item.entry
+        ? archive.loreByKey.get(`${record.universeId}/${item.entry}`)
+        : undefined,
+    })),
+  )
+  .sort(
+    (a, b) =>
+      timelineYear(a.date) - timelineYear(b.date) ||
+      a.date.localeCompare(b.date, 'en') ||
+      a.title.localeCompare(b.title, 'en'),
+  );
+
+const groups = ENTITY_TYPE_ORDER.map((type) => ({
+  type,
+  label: ENTITY_TYPE_PLURALS[type],
+  entries: universe.entries.filter((record) => record.entityType === type),
+})).filter((group) => group.entries.length > 0);
+
+const relationshipCount = universe.entries.reduce((total, record) => total + record.relationships.length, 0);
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Fictional lore', href: withBase('/lore/') },
+  { label: universe.name },
+];
+
+const canonicalPath = `/lore/${universe.id}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${universe.name} — Fictional universe`,
+  description: universe.description,
+  url: absoluteUrl(canonicalPath),
+  isPartOf: { '@type': 'WebSite', name: 'ZAARCHIVE', url: absoluteUrl('/') },
+  about: {
+    '@type': 'CreativeWorkSeries',
+    name: universe.name,
+    genre: 'Fictional universe',
+    abstract: universe.tagline,
+  },
+  hasPart: universe.entries.map((record) => ({
+    '@type': 'CreativeWork',
+    name: record.title,
+    url: absoluteUrl(`/lore/${record.universeId}/${record.slug}/`),
+    genre: 'Fictional record',
+  })),
+};
+---
+
+<BaseLayout
+  title={`${universe.name} — Fictional universe`}
+  description={`${universe.name}: ${universe.tagline} ${universe.description}`}
+  canonicalPath={canonicalPath}
+  active="lore"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+
+    <header class:list={['page-head', 'universe-hero', { 'no-figure': !image }]}>
+      <div class="universe-hero-copy">
+        <div class="article-labels">
+          <span class="badge badge-blue">Fictional universe</span>
+          <span class="badge">{universe.glyph}</span>
+          <span class="badge">{universe.entries.length} {universe.entries.length === 1 ? 'record' : 'records'}</span>
+        </div>
+        <h1 class="page-title">{universe.name}</h1>
+        <p class="page-lede"><strong>{universe.tagline}</strong></p>
+        <p class="page-lede" style="margin-top: 10px">{universe.description}</p>
+        <div class="page-meta-row">
+          {groups.map((group) => <span class="badge badge-blue">{group.label} · {group.entries.length}</span>)}
+          {timelineItems.length > 0 && <span class="badge">{timelineItems.length} timeline events</span>}
+          {relationshipCount > 0 && <span class="badge">{relationshipCount} relationships</span>}
+        </div>
+      </div>
+
+      {
+        image && (
+          <figure class="universe-hero-figure">
+            <Image
+              src={image}
+              alt={universe.imageAlt ?? `${universe.name} illustration`}
+              widths={[520, 1040]}
+              sizes="(max-width: 960px) 92vw, 540px"
+              loading="eager"
+            />
+            {universe.caption && <figcaption>{universe.caption} Fictional record.</figcaption>}
+          </figure>
+        )
+      }
+    </header>
+
+    <div class="lore-banner" style="margin-top: 18px">
+      <span class="lore-banner-mark" aria-hidden="true">◈</span>
+      <div>
+        <strong>Fictional universe</strong>
+        Everything on this page describes an invented world. Names, dates (in local calendar reckoning such
+        as “LC”) and sources are fictional. <a href={withBase('/lore/')}>About the lore system</a>.
+      </div>
+    </div>
+
+    {
+      groups.map((group) => (
+        <section class="section lore-group" aria-labelledby={`group-${group.type}`} id={`type-${group.type}`}>
+          <div class="lore-group-head">
+            <h2 id={`group-${group.type}`}>{group.label}</h2>
+            <span>{group.entries.length} {group.entries.length === 1 ? 'record' : 'records'}</span>
+          </div>
+          <div class="lore-grid">
+            {group.entries.map((record) => (
+              <LoreCard record={record} showUniverse={false} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    {
+      timelineItems.length > 0 && (
+        <section class="section" aria-labelledby="universe-timeline">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Aggregated chronology</p>
+              <h2 class="section-title" id="universe-timeline">Universe timeline</h2>
+              <p class="section-desc">
+                Every dated event declared on a record in {universe.name}, merged and ordered by the year at
+                the start of each date label. Dates are in-universe and fictional.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel panel-flush" style="padding: 28px 26px">
+            <ol class="timeline">
+              {timelineItems.map((item) => {
+                const linked = item.target ?? item.record;
+                return (
+                  <li>
+                    <p class="timeline-date">{item.date}</p>
+                    <p class="timeline-title">
+                      <a href={linked.url}>{item.title}</a>
+                    </p>
+                    {item.description && <p class="timeline-desc">{item.description}</p>}
+                    <p class="timeline-desc" style="margin-top: 4px">
+                      <span class="relation-target-kind">
+                        {item.target ? `Record: ${item.target.title}` : `From: ${item.record.title}`}
+                      </span>
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

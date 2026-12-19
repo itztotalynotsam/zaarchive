@@ -1,0 +1,50 @@
+---
+import { withBase } from '../lib/url';
+
+interface Props {
+  id?: string;
+  large?: boolean;
+  value?: string;
+  placeholder?: string;
+  autofocus?: boolean;
+  buttonLabel?: string;
+}
+
+const {
+  id = 'archive-search',
+  large = false,
+  value = '',
+  placeholder = 'Search the archive…',
+  autofocus = false,
+  buttonLabel = 'Search',
+} = Astro.props;
+
+const action = withBase('/search/');
+---
+
+<form
+  class:list={['search-form', { 'search-form-large': large }]}
+  action={action}
+  method="get"
+  role="search"
+>
+  <span class="search-form-icon" aria-hidden="true">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+      <path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </span>
+  <label class="visually-hidden" for={id}>Search ZAARCHIVE</label>
+  <input
+    id={id}
+    type="search"
+    name="q"
+    value={value}
+    placeholder={placeholder}
+    autocomplete="off"
+    spellcheck="false"
+    enterkeyhint="search"
+    autofocus={autofocus}
+  />
+  <button class="btn btn-primary" type="submit">{buttonLabel}</button>
+</form>

@@ -1,0 +1,63 @@
+---
+import { siteConfig } from '../../site.config.mjs';
+import { withBase } from '../lib/url';
+import BrandMark from './BrandMark.astro';
+
+const year = new Date().getFullYear();
+const footerAscii = ['┌─ ZAARCHIVE ─────────────┐', '│ status: open · static   │', '│ backend: none · 0 track │', '└─────────────────────────┘'].join('\n');
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand footer-brand" href={withBase('/')} aria-label="ZAARCHIVE home">
+          <span class="brand-mark" aria-hidden="true"><BrandMark /></span>
+          <span class="brand-text">ZA<span>ARCHIVE</span></span>
+        </a>
+        <p class="footer-blurb">
+          An independent, expandable knowledge repository. {siteConfig.tagline} Built as a calm,
+          static archive for people and machines.
+        </p>
+        <pre class="footer-ascii" aria-hidden="true">{footerAscii}</pre>
+      </div>
+
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href={withBase('/articles/')}>All articles</a></li>
+          <li><a href={withBase('/categories/')}>Categories</a></li>
+          <li><a href={withBase('/lore/')}>Fictional lore</a></li>
+          <li><a href={withBase('/search/')}>Search &amp; Wikipedia</a></li>
+          <li><a href={withBase('/contribute/')}>Contribute</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Open data</h2>
+        <ul>
+          <li><a href={withBase('/llms.txt')}>llms.txt</a></li>
+          <li><a href={withBase('/archive-index.json')}>archive-index.json</a></li>
+          <li><a href={withBase('/search-index.json')}>search-index.json</a></li>
+          <li><a href={withBase('/graph.json')}>graph.json</a></li>
+          <li><a href={withBase('/sitemap.xml')}>sitemap.xml</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>A note on fiction</h2>
+        <p class="footer-note">
+          <strong>Fictional records</strong> live under <code>/lore/</code>, carry a visible
+          “Fictional record” banner and are dated in their own universes. Articles about fiction stay
+          ordinary archive entries. Real-world topics link to their sources; nothing here pretends
+          an invented world is real.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span><i class="footer-dot" aria-hidden="true"></i> © {year} ZAARCHIVE · {siteConfig.tagline}</span>
+      <span>Static site · Astro · No backend · No trackers</span>
+    </div>
+  </div>
+</footer>
