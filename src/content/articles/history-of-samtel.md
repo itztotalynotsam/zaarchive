@@ -20,6 +20,7 @@ related:
   - samtel-fibre
   - samtel-5g-home
   - samtel-2g-shutdown
+  - samtel-international-expansion
   - 5g-sa
   - fibre-to-the-home
 references:
@@ -182,6 +183,10 @@ By the end of 2026, the fictional network has the following radio layers:
 The operator supports LTE-Advanced Pro, NR carrier aggregation, massive MIMO, 5G NSA and SA, VoLTE and VoNR. Physical SIM and eSIM are supported.
 
 The company advertises peak 5G performance of up to 2 Gbps downlink and 500 Mbps uplink under suitable conditions. Its fictional network strategy combines broad sub-6 GHz coverage with high-capacity n78 and local mmWave deployments.
+
+## International expansion
+
+After establishing its domestic network, samtel. expanded into Central and Western Europe as an MVNO. Its foreign operations used local host networks, while subscribers could roam across the entire samtel. footprint using their normal home allowances. The Slovak operation remained the exception: samtel. SK owned and operated its own radio network. See [samtel. International Expansion](/articles/samtel-international-expansion/) for the market timeline and roaming model.
 
 ## Fixed broadband and infrastructure
 
