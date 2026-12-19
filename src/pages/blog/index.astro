@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getArchive } from '../../lib/archive';
+import { withBase } from '../../lib/url';
+
+const archive = await getArchive();
+const posts = archive.blog;
+---
+
+<BaseLayout
+  title="Blog"
+  description="ZAARCHIVE blog — updates, notes and observations from the archive."
+  canonicalPath="/blog/"
+  active="blog"
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: withBase('/') }, { label: 'Blog' }]} />
+
+    <header class="page-head">
+      <p class="eyebrow">Open archive · Markdown only</p>
+      <h1 class="page-title">ZAARCHIVE <span class="accent">Blog</span></h1>
+      <p class="page-lede">
+        Informal updates, notes and observations from the archive. Each post is a Markdown file —
+        write it, commit it, push it, and it’s live.
+      </p>
+      <div class="page-meta-row">
+        <span class="badge badge-green">{posts.length} post{posts.length === 1 ? '' : 's'}</span>
+        <span class="badge">Markdown + YAML</span>
+        <span class="badge">Astro static build</span>
+      </div>
+    </header>
+
+    <div class="article-main">
+      <div class="prose">
+        {posts.length > 0 ? (
+          <>
+            <ul class="record-list">
+              {posts.map((post) => (
+                <li>
+                  <a class="record-link" href={post.url}>
+                    <div class="record-body">
+                      <div class="record-meta">
+                        <span class="record-date">{post.created}</span>
+                        {post.tags.length > 0 && (
+                          <span class="record-tags">
+                            {post.tags.map((tag) => (
+                              <span class="tag">{tag}</span>
+                            ))}
+                          </span>
+                        )}
+                      </div>
+                      <h3 class="record-title">{post.title}</h3>
+                      <p class="record-desc">{post.description}</p>
+                    </div>
+                    <span class="record-arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <div class="empty-state">
+            <p>No blog posts yet. Be the first to write one — see <a href={withBase('/contribute/')}>How to contribute</a>.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

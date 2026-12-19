@@ -1,11 +1,12 @@
 export type InternalTarget =
   | { type: 'article'; slug: string }
+  | { type: 'blog'; slug: string }
   | { type: 'lore'; universe: string; slug: string }
   | { type: 'universe'; universe: string }
   | { type: 'category'; id: string }
   | { type: 'route'; path: string };
 
-export type NodeKind = 'article' | 'lore' | 'category';
+export type NodeKind = 'article' | 'blog' | 'lore' | 'category';
 
 export interface GraphNode {
   id: string;
@@ -67,6 +68,9 @@ export function parseInternalUrl(
   let match = /^\/articles\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path);
   if (match) return { type: 'article', slug: match[1] };
 
+  match = /^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path);
+  if (match) return { type: 'blog', slug: match[1] };
+
   match = /^\/lore\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path);
   if (match) return { type: 'lore', universe: match[1], slug: match[2] };
 
@@ -113,6 +117,6 @@ export function extractMarkdownLinks(markdown: string): string[] {
   return [...new Set(urls)];
 }
 
-export function graphKey(kind: 'article' | 'lore', key: string): string {
+export function graphKey(kind: 'article' | 'blog' | 'lore', key: string): string {
   return `${kind}:${key}`;
 }

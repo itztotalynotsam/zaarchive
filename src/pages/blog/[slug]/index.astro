@@ -1,0 +1,151 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import TagList from '../../../components/TagList.astro';
+import { getArchive } from '../../../lib/archive';
+import { absoluteUrl, formatDate, withBase } from '../../../lib/url';
+import { siteConfig } from '../../../../site.config.mjs';
+
+export async function getStaticPaths() {
+  const archive = await getArchive();
+  return archive.blog.map((post) => ({
+    params: { slug: post.slug },
+    props: { slug: post.slug },
+  }));
+}
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const archive = await getArchive();
+const post = archive.blogBySlug.get(slug);
+if (!post) throw new Error(`Unknown blog slug: ${slug}`);
+
+const { Content, headings } = await render(post.entry);
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Blog', href: withBase('/blog/') },
+  { label: post.title },
+];
+
+const canonicalPath = `/blog/${post.slug}/`;
+const editUrl = `${siteConfig.repoUrl}/blob/main/src/content/blog/${post.slug}.md`;
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((crumb, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: crumb.label,
+    ...(crumb.href ? { item: absoluteUrl(canonicalPathFor(crumb.href)) } : {}),
+  })),
+};
+
+function canonicalPathFor(href: string): string {
+  const base = siteConfig.base.replace(/\/+$/, '');
+  if (base && href.startsWith(`${base}/`)) return href.slice(base.length);
+  return href;
+}
+
+const postJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  name: post.title,
+  description: post.description,
+  url: absoluteUrl(canonicalPath),
+  mainEntityOfPage: absoluteUrl(canonicalPath),
+  datePublished: post.created,
+  dateModified: post.updated,
+  inLanguage: 'en',
+  keywords: post.tags,
+  wordCount: post.wordCount,
+  timeRequired: `PT${post.readingMinutes}M`,
+  author: { '@type': 'Organization', name: siteConfig.author, url: absoluteUrl('/') },
+  publisher: { '@type': 'Organization', name: siteConfig.name, url: absoluteUrl('/') },
+  image: absoluteUrl('/og-default.png'),
+  isPartOf: {
+    '@type': 'WebSite',
+    name: siteConfig.name,
+    url: absoluteUrl('/'),
+  },
+};
+
+const metaDescription = post.description;
+---
+
+<BaseLayout
+  title={post.title}
+  description={metaDescription}
+  canonicalPath={canonicalPath}
+  active="blog"
+  type="article"
+  publishedTime={post.created}
+  modifiedTime={post.updated}
+  tags={post.tags}
+  jsonLd={[postJsonLd, breadcrumbJsonLd]}
+>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+
+    <header class="article-head">
+      <div class="article-labels">
+        <span class="badge badge-blue">Blog post</span>
+      </div>
+
+      <h1 class="article-title">{post.title}</h1>
+      <p class="article-description">{post.description}</p>
+
+      <div class="article-meta">
+        <span class="meta-item">Published <strong>{formatDate(post.created, 'long')}</strong></span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="meta-item">
+          Updated <strong>{formatDate(post.updated, 'long')}</strong>
+        </span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="meta-item"><strong>{post.readingMinutes} min</strong> read</span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="meta-item"><strong>{post.wordCount.toLocaleString('en-GB')}</strong> words</span>
+      </div>
+    </header>
+
+    <div class="article-layout">
+      <article class="article-main" data-article-body>
+        <TableOfContents headings={headings} mobile />
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <div class="article-tags">
+          <span class="rail-label">Tags</span>
+          <TagList tags={post.tags} label={`Tags for ${post.title}`} />
+        </div>
+
+        <footer class="article-end">
+          <span>
+            Blog post <code>{post.slug}</code> · updated {formatDate(post.updated)}
+          </span>
+          <span class="article-end-links">
+            <a href={editUrl} target="_blank" rel="noopener noreferrer">Suggest an edit</a>
+          </span>
+        </footer>
+      </article>
+
+      <aside class="article-rail" aria-label="Article tools">
+        <div class="rail-links">
+          <p class="rail-label">Record</p>
+          <a class="rail-link" href={editUrl} target="_blank" rel="noopener noreferrer">
+            Contribute <span>Edit on GitHub ↗</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

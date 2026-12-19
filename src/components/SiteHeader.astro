@@ -2,7 +2,7 @@
 import { withBase } from '../lib/url';
 import BrandMark from './BrandMark.astro';
 
-export type NavKey = 'articles' | 'categories' | 'lore' | 'contribute' | 'search';
+export type NavKey = 'articles' | 'blog' | 'categories' | 'lore' | 'contribute' | 'search';
 
 interface Props {
   active?: NavKey | '';
@@ -12,6 +12,7 @@ const { active = '' } = Astro.props;
 
 const navItems: { key: NavKey; label: string; href: string }[] = [
   { key: 'articles', label: 'Articles', href: withBase('/articles/') },
+  { key: 'blog', label: 'Blog', href: withBase('/blog/') },
   { key: 'categories', label: 'Categories', href: withBase('/categories/') },
   { key: 'lore', label: 'Lore', href: withBase('/lore/') },
   { key: 'contribute', label: 'Contribute', href: withBase('/contribute/') },

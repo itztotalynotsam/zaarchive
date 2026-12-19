@@ -36,6 +36,18 @@ export function rawArticleUrl(slug: string): string {
   return withBase(`/articles/${slug}.md`);
 }
 
+export function blogPath(slug: string): string {
+  return `/blog/${slug}/`;
+}
+
+export function blogUrl(slug: string): string {
+  return withBase(blogPath(slug));
+}
+
+export function rawBlogUrl(slug: string): string {
+  return withBase(`/blog/${slug}.md`);
+}
+
 export function categoryPath(id: string): string {
   return `/categories/${id}/`;
 }

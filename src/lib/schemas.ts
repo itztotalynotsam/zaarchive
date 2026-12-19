@@ -123,6 +123,13 @@ export const loreSchema = z
   })
   .strict();
 
+export const blogSchema = z
+  .object({
+    ...sharedMetadata,
+    draft: z.boolean().default(false),
+  })
+  .strict();
+
 export const categoryManifestSchema = z.object({
   title: z.string().trim().min(2).max(80),
   description: z.string().trim().min(12).max(300),

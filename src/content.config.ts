@@ -1,6 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { articleSchema, loreSchema } from './lib/schemas';
+import { articleSchema, blogSchema, loreSchema } from './lib/schemas';
 
 /** Article URL slugs are their filenames, regardless of folder organization. */
 function articleId({ entry }: { entry: string }) {
@@ -18,6 +18,15 @@ const articles = defineCollection({
   schema: articleSchema,
 });
 
+const blog = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/blog',
+    generateId: ({ entry }) => entry.replace(/\\/g, '/').replace(/\.md$/i, ''),
+  }),
+  schema: blogSchema,
+});
+
 /** Lore IDs are "<universe>/<slug>" and map directly to lore URLs. */
 const lore = defineCollection({
   loader: glob({
@@ -28,4 +37,4 @@ const lore = defineCollection({
   schema: loreSchema,
 });
 
-export const collections = { articles, lore };
+export const collections = { articles, blog, lore };

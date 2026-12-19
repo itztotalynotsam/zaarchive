@@ -33,17 +33,21 @@ import { makeExcerpt, readingMinutes, wordCount } from './text';
 import {
   BASE_PATH,
   articleUrl,
+  blogUrl,
   categoryUrl,
   loreUrl,
   rawArticleUrl,
+  rawBlogUrl,
   rawLoreUrl,
   universePath,
   withBase,
 } from './url';
 
 type ArticleEntry = CollectionEntry<'articles'>;
+type BlogEntry = CollectionEntry<'blog'>;
 type LoreEntry = CollectionEntry<'lore'>;
 export type ArticleData = ArticleEntry['data'];
+export type BlogData = BlogEntry['data'];
 export type LoreData = LoreEntry['data'];
 export type Reference = ArticleData['references'][number];
 export type Infobox = NonNullable<ArticleData['infobox']>;
@@ -91,6 +95,19 @@ export interface ArchiveLore extends Omit<LoreData, 'universe' | 'entityType'> {
   entry: LoreEntry;
 }
 
+export interface ArchiveBlog extends Omit<BlogData, never> {
+  kind: 'blog';
+  slug: string;
+  id: string;
+  url: string;
+  body: string;
+  excerpt: string;
+  wordCount: number;
+  readingMinutes: number;
+  filePath: string | null;
+  entry: BlogEntry;
+}
+
 export interface ArchiveUniverse {
   id: string;
   name: string;
@@ -108,7 +125,7 @@ export interface ArchiveUniverse {
 
 export interface LinkedRecord {
   key: string;
-  kind: 'article' | 'lore';
+  kind: 'article' | 'blog' | 'lore';
   title: string;
   url: string;
   description: string;
@@ -118,6 +135,7 @@ export interface LinkedRecord {
 
 export interface ArchiveStats {
   articles: number;
+  blog: number;
   lore: number;
   entries: number;
   categories: number;
@@ -132,6 +150,8 @@ export interface ArchiveStats {
 export interface Archive {
   articles: ArchiveArticle[];
   articlesBySlug: Map<string, ArchiveArticle>;
+  blog: ArchiveBlog[];
+  blogBySlug: Map<string, ArchiveBlog>;
   lore: ArchiveLore[];
   loreByKey: Map<string, ArchiveLore>;
   universes: ArchiveUniverse[];
@@ -149,6 +169,7 @@ export interface Archive {
 const STATIC_ROUTES = new Set([
   '/',
   '/articles',
+  '/blog',
   '/categories',
   '/lore',
   '/search',
@@ -252,9 +273,13 @@ function checkImage(label: string, filename: string | undefined, root: string) {
   }
 }
 
-function countUniqueTags(articles: ArchiveArticle[], lore: ArchiveLore[]): number {
+function countUniqueTags(
+  articles: ArchiveArticle[],
+  blogPosts: ArchiveBlog[],
+  lore: ArchiveLore[],
+): number {
   const tags = new Set<string>();
-  for (const item of [...articles, ...lore]) {
+  for (const item of [...articles, ...blogPosts, ...lore]) {
     for (const tag of item.tags) tags.add(tag.toLowerCase());
   }
   return tags.size;
@@ -278,8 +303,9 @@ export async function getArchive(
   const root = process.cwd();
   const includeDrafts = options.includeDrafts ?? Boolean(import.meta.env?.DEV);
 
-  const [articleEntriesRaw, loreEntriesRaw] = await Promise.all([
+  const [articleEntriesRaw, blogEntriesRaw, loreEntriesRaw] = await Promise.all([
     getCollection('articles'),
+    getCollection('blog'),
     getCollection('lore'),
   ]);
 
@@ -287,6 +313,9 @@ export async function getArchive(
   const universeManifests = loadUniverseManifests(root);
 
   const articleEntries = articleEntriesRaw
+    .filter((entry) => includeDrafts || !entry.data.draft)
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const blogEntries = blogEntriesRaw
     .filter((entry) => includeDrafts || !entry.data.draft)
     .sort((a, b) => a.id.localeCompare(b.id));
   const loreEntries = loreEntriesRaw
@@ -339,6 +368,44 @@ export async function getArchive(
   articles.sort((a, b) => b.updated.localeCompare(a.updated) || a.title.localeCompare(b.title, 'en'));
 
   const articlesBySlug = new Map(articles.map((article) => [article.slug, article]));
+
+  // --- Blog posts -----------------------------------------------------------
+  const blogPosts = blogEntries.map((entry): ArchiveBlog => {
+    const data = entry.data;
+    const label = `Blog post "${entry.id}" (${entry.filePath ?? 'unknown file'})`;
+    checkDateOrder(label, data.created, data.updated);
+    const body = entry.body ?? '';
+
+    return {
+      ...data,
+      kind: 'blog',
+      slug: entry.id,
+      id: entry.id,
+      url: blogUrl(entry.id),
+      body,
+      excerpt: makeExcerpt(body),
+      wordCount: wordCount(body),
+      readingMinutes: readingMinutes(body),
+      filePath: entry.filePath ?? null,
+      entry,
+    };
+  });
+  blogPosts.sort((a, b) => b.updated.localeCompare(a.updated) || a.title.localeCompare(b.title, 'en'));
+
+  const blogBySlug = new Map(blogPosts.map((post) => [post.slug, post]));
+
+  for (const post of blogPosts) {
+    for (const relatedSlug of post.related) {
+      if (relatedSlug === post.slug) {
+        contentError(`Blog post "${post.slug}" lists itself in "related".`);
+      }
+      if (!blogBySlug.has(relatedSlug) && !articlesBySlug.has(relatedSlug)) {
+        contentError(
+          `Blog post "${post.slug}" has related entry "${relatedSlug}", which does not exist as a published blog post or article.`,
+        );
+      }
+    }
+  }
 
   for (const article of articles) {
     for (const relatedSlug of article.related) {
@@ -492,6 +559,15 @@ export async function getArchive(
       tags: article.tags,
     });
   }
+  for (const post of blogPosts) {
+    addNode({
+      id: graphKey('blog', post.slug),
+      kind: 'blog',
+      title: post.title,
+      url: post.url,
+      tags: post.tags,
+    });
+  }
   for (const record of lore) {
     addNode({
       id: graphKey('lore', record.id),
@@ -514,6 +590,18 @@ export async function getArchive(
         url: article.url,
         description: article.description,
         categoryLabel: article.categoryLabel,
+      },
+    ]),
+  );
+  const blogRefs = new Map<string, LinkedRecord>(
+    blogPosts.map((post) => [
+      graphKey('blog', post.slug),
+      {
+        key: graphKey('blog', post.slug),
+        kind: 'blog',
+        title: post.title,
+        url: post.url,
+        description: post.description,
       },
     ]),
   );
@@ -558,6 +646,15 @@ export async function getArchive(
         const existing = backlinks.get(targetKey) ?? [];
         if (!existing.some((item) => item.key === sourceKey)) existing.push(recordSource(sourceKey));
         backlinks.set(targetKey, existing);
+      } else if (target.type === 'blog') {
+        const targetKey = graphKey('blog', target.slug);
+        if (!blogRefs.has(targetKey)) {
+          contentError(`${sourceLabel} links to missing blog post "${target.slug}" (${rawUrl}).`);
+        }
+        addEdge({ source: sourceKey, target: targetKey, type: 'internal-link', occurrences: 1 });
+        const existing = backlinks.get(targetKey) ?? [];
+        if (!existing.some((item) => item.key === sourceKey)) existing.push(recordSource(sourceKey));
+        backlinks.set(targetKey, existing);
       } else if (target.type === 'universe') {
         if (!universesById.has(target.universe)) {
           contentError(`${sourceLabel} links to missing universe "${target.universe}" (${rawUrl}).`);
@@ -576,15 +673,20 @@ export async function getArchive(
 
   // The sources need to be resolvable while validating their own links.
   const articleSourceLookup = new Map<string, LinkedRecord>();
+  const blogSourceLookup = new Map<string, LinkedRecord>();
   const loreSourceLookup = new Map<string, LinkedRecord>();
   for (const article of articles) {
     articleSourceLookup.set(graphKey('article', article.slug), articleRefs.get(graphKey('article', article.slug))!);
+  }
+  for (const post of blogPosts) {
+    blogSourceLookup.set(graphKey('blog', post.slug), blogRefs.get(graphKey('blog', post.slug))!);
   }
   for (const record of lore) {
     loreSourceLookup.set(graphKey('lore', record.id), loreRefs.get(graphKey('lore', record.id))!);
   }
   function recordSource(sourceKey: string): LinkedRecord {
-    const found = articleSourceLookup.get(sourceKey) ?? loreSourceLookup.get(sourceKey);
+    const found =
+      articleSourceLookup.get(sourceKey) ?? blogSourceLookup.get(sourceKey) ?? loreSourceLookup.get(sourceKey);
     if (!found) throw new Error(`Unknown graph source ${sourceKey}`);
     return found;
   }
@@ -606,6 +708,19 @@ export async function getArchive(
       });
     }
     validateAndCollectLinks(sourceKey, article.body, `Article "${article.slug}"`);
+  }
+
+  for (const post of blogPosts) {
+    const sourceKey = graphKey('blog', post.slug);
+    for (const relatedSlug of post.related) {
+      addEdge({
+        source: sourceKey,
+        target: graphKey('blog', relatedSlug),
+        type: 'related',
+        occurrences: 1,
+      });
+    }
+    validateAndCollectLinks(sourceKey, post.body, `Blog post "${post.slug}"`);
   }
 
   for (const record of lore) {
@@ -636,7 +751,7 @@ export async function getArchive(
   }
 
   const builtAt = new Date().toISOString();
-  const allContent = [...articles, ...lore];
+  const allContent = [...articles, ...blogPosts, ...lore];
   const lastUpdated = allContent
     .map((item) => item.updated)
     .sort((a, b) => b.localeCompare(a))
@@ -644,12 +759,13 @@ export async function getArchive(
 
   const stats: ArchiveStats = {
     articles: articles.length,
+    blog: blogPosts.length,
     lore: lore.length,
     entries: allContent.length,
     categories: categoryTree.flat.length,
     topLevelCategories: categoryTree.roots.length,
     universes: universes.length,
-    tags: countUniqueTags(articles, lore),
+    tags: countUniqueTags(articles, blogPosts, lore),
     documentation: articles.filter((article) => article.type === 'documentation').length,
     lastUpdated,
     builtAt,
@@ -688,6 +804,8 @@ export async function getArchive(
   return {
     articles,
     articlesBySlug,
+    blog: blogPosts,
+    blogBySlug,
     lore,
     loreByKey,
     universes,

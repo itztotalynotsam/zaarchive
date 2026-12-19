@@ -4,6 +4,7 @@ import { escapeXml } from '../lib/text';
 import {
   absoluteUrl,
   articlePath,
+  blogPath,
   categoryPath,
   lorePath,
   loreIndexPath,
@@ -21,6 +22,7 @@ export const GET: APIRoute = async () => {
   const entries: Entry[] = [
     { path: '/', lastmod: lastUpdated },
     { path: '/articles/', lastmod: lastUpdated },
+    { path: '/blog/', lastmod: lastUpdated },
     { path: '/categories/', lastmod: lastUpdated },
     { path: loreIndexPath(), lastmod: lastUpdated },
     { path: '/contribute/', lastmod: lastUpdated },
@@ -32,6 +34,9 @@ export const GET: APIRoute = async () => {
   }
   for (const article of archive.articles) {
     entries.push({ path: articlePath(article.slug), lastmod: article.updated });
+  }
+  for (const post of archive.blog) {
+    entries.push({ path: blogPath(post.slug), lastmod: post.updated });
   }
   for (const universe of archive.universes) {
     entries.push({ path: universePath(universe.id), lastmod: lastUpdated });

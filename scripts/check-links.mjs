@@ -384,6 +384,7 @@ if (archiveIndex) {
   }
 
   const articles = Array.isArray(archiveIndex.articles) ? archiveIndex.articles : [];
+  const blog = Array.isArray(archiveIndex.blog) ? archiveIndex.blog : [];
   const lore = Array.isArray(archiveIndex.lore) ? archiveIndex.lore : [];
   const categories = Array.isArray(archiveIndex.categories) ? archiveIndex.categories : [];
   const universes = Array.isArray(archiveIndex.universes) ? archiveIndex.universes : [];
@@ -394,7 +395,7 @@ if (archiveIndex) {
   if (archiveIndex.stats?.lore !== lore.length) fail('archive-index.json: stats.lore mismatch');
   if (archiveIndex.stats?.categories !== categories.length) fail('archive-index.json: stats.categories mismatch');
   if (archiveIndex.stats?.universes !== universes.length) fail('archive-index.json: stats.universes mismatch');
-  if (archiveIndex.stats?.entries !== articles.length + lore.length) fail('archive-index.json: stats.entries mismatch');
+  if (archiveIndex.stats?.entries !== articles.length + blog.length + lore.length) fail('archive-index.json: stats.entries mismatch');
 
   const slugs = new Set();
   for (const article of articles) {
@@ -421,6 +422,16 @@ if (archiveIndex) {
       }
       if (!raw.includes('title:')) fail(`${context}: raw Markdown frontmatter has no title`);
     }
+  }
+
+  const blogSlugs = new Set();
+  for (const post of blog) {
+    const context = `archive-index.json blog "${post.slug}"`;
+    if (blogSlugs.has(post.slug)) fail(`${context}: duplicate slug`);
+    blogSlugs.add(post.slug);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(post.slug))) fail(`${context}: invalid slug`);
+    checkAbsoluteUrl(post.url, `${context}.url`);
+    if (!Array.isArray(post.tags) || post.tags.length === 0) fail(`${context}: tags missing`);
   }
 
   const loreIds = new Set();

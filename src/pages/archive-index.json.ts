@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { siteConfig } from '../../site.config.mjs';
 import { getArchive } from '../lib/archive';
-import { absoluteUrl, categoryPath, rawArticleUrl, rawLoreUrl } from '../lib/url';
+import { absoluteUrl, blogPath, categoryPath, rawArticleUrl, rawLoreUrl } from '../lib/url';
 
 export const GET: APIRoute = async () => {
   const archive = await getArchive();
@@ -54,6 +54,19 @@ export const GET: APIRoute = async () => {
       featured: article.featured,
       related: article.related,
       references: article.references,
+    })),
+    blog: archive.blog.map((post) => ({
+      slug: post.slug,
+      title: post.title,
+      description: post.description,
+      url: absoluteUrl(post.url),
+      tags: post.tags,
+      created: post.created,
+      updated: post.updated,
+      readingMinutes: post.readingMinutes,
+      wordCount: post.wordCount,
+      related: post.related,
+      references: post.references,
     })),
     lore: archive.lore.map((record) => ({
       id: record.id,

@@ -140,5 +140,10 @@ const safeJsonLd = jsonLdList.map((item) => JSON.stringify(item).replace(/</g, '
     <script>
       import '../scripts/site';
     </script>
+    <script>
+      document.querySelectorAll('pre:not([aria-hidden])').forEach((pre) => {
+        if (!pre.closest('[aria-hidden="true"]')) (pre as HTMLElement).tabIndex = 0;
+      });
+    </script>
   </body>
 </html>
