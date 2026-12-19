@@ -15,20 +15,15 @@ tags:
 created: "2026-12-19"
 updated: "2026-12-19"
 related:
-  - samtel-czechia
   - samtel-international-expansion
 relationships:
-  - target: samtel-czechia
-    type: "Documented by"
-    description: "The national operation has a dedicated ZAARCHIVE article."
   - target: samtel-international-expansion
     type: "Part of"
     description: "The operation forms part of samtel.'s European expansion history."
 timeline:
   - date: "2010"
     title: "National operation launches"
-    entry: "samtel-czechia"
-    description: "samtel. launches in Czech Republic as an MVNO using O2 Czech Republic as its host network."
+    description: "samtel. enters Czech Republic as an MVNO using O2 Czech Republic as its host network."
 
 ---
 # samtel. Czech Republic
@@ -58,7 +53,7 @@ The national operation participates in samtel.'s unified international roaming f
 
 ## Related records
 
-See [samtel. International Expansion](/articles/samtel-international-expansion/) for the group's wider market-entry history.
+See [samtel. International Expansion](/lore/samtel/samtel-international-expansion/) for the group's wider market-entry history.
 
 ---
 

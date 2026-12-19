@@ -14,12 +14,8 @@ tags:
 created: "2026-12-19"
 updated: "2026-12-19"
 related:
-  - samtel-united-kingdom
   - samtel-international-expansion
 relationships:
-  - target: samtel-united-kingdom
-    type: "Documented by"
-    description: "The national operation has a dedicated ZAARCHIVE article."
   - target: samtel-international-expansion
     type: "Part of"
     description: "The operation is documented in samtel.'s European expansion history."
@@ -52,7 +48,7 @@ EE supplies the underlying radio access network through a wholesale agreement. s
 
 The national operation participates in samtel.'s unified cross-border framework. Subscribers retain their home subscription and can use other samtel. operations while travelling, consuming their normal domestic allowances. Regional administration groups do not restrict roaming.
 
-For the wider history and host-network list, see [samtel. International Expansion](/articles/samtel-international-expansion/).
+For the wider history and host-network list, see [samtel. International Expansion](/lore/samtel/samtel-international-expansion/).
 
 ---
 

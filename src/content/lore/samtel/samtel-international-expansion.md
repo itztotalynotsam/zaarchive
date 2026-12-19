@@ -127,22 +127,22 @@ Each foreign market has its own ZAARCHIVE article and a matching entry in the sa
 
 ### Active MVNO operations
 
-- [samtel. Czech Republic](/articles/samtel-czechia/) — O2 Czech Republic
-- [samtel. Poland](/articles/samtel-poland/) — Play
-- [samtel. Hungary](/articles/samtel-hungary/) — Yettel
-- [samtel. Austria](/articles/samtel-austria/) — A1
-- [samtel. Germany](/articles/samtel-germany/) — Vodafone Germany
-- [samtel. Switzerland](/articles/samtel-switzerland/) — Sunrise
-- [samtel. Belgium](/articles/samtel-belgium/) — BASE
-- [samtel. Netherlands](/articles/samtel-netherlands/) — VodafoneZiggo
-- [samtel. Luxembourg](/articles/samtel-luxembourg/) — POST Luxembourg
-- [samtel. France](/articles/samtel-france/) — SFR
-- [samtel. United Kingdom](/articles/samtel-united-kingdom/) — EE
-- [samtel. Croatia](/articles/samtel-croatia/) — Telemach Hrvatska
+- [samtel. Czech Republic](/lore/samtel/samtel-czechia/) — O2 Czech Republic
+- [samtel. Poland](/lore/samtel/samtel-poland/) — Play
+- [samtel. Hungary](/lore/samtel/samtel-hungary/) — Yettel
+- [samtel. Austria](/lore/samtel/samtel-austria/) — A1
+- [samtel. Germany](/lore/samtel/samtel-germany/) — Vodafone Germany
+- [samtel. Switzerland](/lore/samtel/samtel-switzerland/) — Sunrise
+- [samtel. Belgium](/lore/samtel/samtel-belgium/) — BASE
+- [samtel. Netherlands](/lore/samtel/samtel-netherlands/) — VodafoneZiggo
+- [samtel. Luxembourg](/lore/samtel/samtel-luxembourg/) — POST Luxembourg
+- [samtel. France](/lore/samtel/samtel-france/) — SFR
+- [samtel. United Kingdom](/lore/samtel/samtel-united-kingdom/) — EE
+- [samtel. Croatia](/lore/samtel/samtel-croatia/) — Telemach Hrvatska
 
 ### Former operation
 
-- [samtel. Estonia](/articles/samtel-estonia/) — former Tele2 Estonia host; closed in 2015 following the wholesale agreement's termination and customer transfer to Telia Estonia.
+- [samtel. Estonia](/lore/samtel/samtel-estonia/) — former Tele2 Estonia host; closed in 2015 following the wholesale agreement's termination and customer transfer to Telia Estonia.
 
 ## One brand, multiple host networks
 

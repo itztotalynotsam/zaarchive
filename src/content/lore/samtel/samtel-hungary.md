@@ -15,19 +15,14 @@ tags:
 created: "2026-12-19"
 updated: "2026-12-19"
 related:
-  - samtel-hungary
   - samtel-international-expansion
 relationships:
-  - target: samtel-hungary
-    type: "Documented by"
-    description: "The national operation has a dedicated ZAARCHIVE article."
   - target: samtel-international-expansion
     type: "Part of"
     description: "The operation forms part of samtel.'s European expansion history."
 timeline:
   - date: "2010"
     title: "National operation launches"
-    entry: "samtel-hungary"
     description: "samtel. launches in Hungary as an MVNO using Yettel as its host network."
 
 ---
@@ -58,7 +53,7 @@ The national operation participates in samtel.'s unified international roaming f
 
 ## Related records
 
-See [samtel. International Expansion](/articles/samtel-international-expansion/) for the group's wider market-entry history.
+See [samtel. International Expansion](/lore/samtel/samtel-international-expansion/) for the group's wider market-entry history.
 
 ---
 

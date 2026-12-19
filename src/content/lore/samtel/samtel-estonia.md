@@ -14,12 +14,8 @@ tags:
 created: "2026-12-19"
 updated: "2026-12-19"
 related:
-  - samtel-estonia
   - samtel-international-expansion
 relationships:
-  - target: samtel-estonia
-    type: "Documented by"
-    description: "The national operation has a dedicated ZAARCHIVE article."
   - target: samtel-international-expansion
     type: "Part of"
     description: "The operation is documented in samtel.'s European expansion history."
@@ -54,7 +50,7 @@ Tele2 Estonia was the original wholesale host. Following the termination of the 
 
 The Estonian operation is no longer part of the active samtel. footprint. Its customer transfer was an orderly market exit.
 
-For the wider history and host-network list, see [samtel. International Expansion](/articles/samtel-international-expansion/).
+For the wider history and host-network list, see [samtel. International Expansion](/lore/samtel/samtel-international-expansion/).
 
 ---
 

@@ -15,20 +15,15 @@ tags:
 created: "2026-12-19"
 updated: "2026-12-19"
 related:
-  - samtel-germany
   - samtel-international-expansion
 relationships:
-  - target: samtel-germany
-    type: "Documented by"
-    description: "The national operation has a dedicated ZAARCHIVE article."
   - target: samtel-international-expansion
     type: "Part of"
     description: "The operation forms part of samtel.'s European expansion history."
 timeline:
   - date: "2015"
     title: "National operation launches"
-    entry: "samtel-germany"
-    description: "samtel. launches in Germany as an MVNO using Vodafone Germany as its host network."
+    description: "samtel. enters Germany as an MVNO using Vodafone Germany as its host network."
 
 ---
 # samtel. Germany
@@ -58,7 +53,7 @@ The national operation participates in samtel.'s unified international roaming f
 
 ## Related records
 
-See [samtel. International Expansion](/articles/samtel-international-expansion/) for the group's wider market-entry history.
+See [samtel. International Expansion](/lore/samtel/samtel-international-expansion/) for the group's wider market-entry history.
 
 ---
 

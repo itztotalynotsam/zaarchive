@@ -61,7 +61,7 @@ Likewise, subscribers from other samtel. markets can use the Croatian operation 
 
 The Croatian operation is part of the same international company and uses the same overall brand identity as samtel. elsewhere in Europe. Local language, pricing, support and regulatory details are adapted for Croatia, while the wider customer experience and cross-border service philosophy remain consistent.
 
-For the wider history of the company's expansion and its other host-network partnerships, see [samtel. International Expansion](/articles/samtel-international-expansion/).
+For the wider history of the company's expansion and its other host-network partnerships, see [samtel. International Expansion](/lore/samtel/samtel-international-expansion/).
 
 ---
 
