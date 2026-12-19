@@ -1,7 +1,8 @@
 ---
 title: "samtel. Fibre"
 description: "A fictional history and technical overview of samtel.'s owned fibre backbone, residential GPON and XGS-PON access, and fibre-fed mobile sites."
-category: "telecommunications/samtel"
+universe: "samtel"
+entityType: "organization"
 tags:
   - samtel.
   - Fibre
@@ -9,32 +10,13 @@ tags:
   - GPON
   - XGS-PON
   - Infrastructure
-type: "article"
 created: "2026-12-19"
 updated: "2026-12-19"
 related:
   - history-of-samtel
   - samtel-fixed-internet
-  - fibre-to-the-home
-  - submarine-cables
-references:
-  - title: "Fibre to the x"
-    url: "https://en.wikipedia.org/wiki/Fiber_to_the_x"
-    publisher: "Wikipedia"
-    accessed: "2026-12-19"
-  - title: "Passive optical network"
-    url: "https://en.wikipedia.org/wiki/Passive_optical_network"
-    publisher: "Wikipedia"
-    accessed: "2026-12-19"
-  - title: "ITU-T G.984 — Gigabit-capable Passive Optical Networks"
-    url: "https://www.itu.int/rec/T-REC-G.984"
-    publisher: "International Telecommunication Union"
-    accessed: "2026-12-19"
-  - title: "ITU-T G.9807.1 — 10-Gigabit-capable Symmetric Passive Optical Network"
-    url: "https://www.itu.int/rec/T-REC-G.9807.1"
-    publisher: "International Telecommunication Union"
-    accessed: "2026-12-19"
 ---
+
 # samtel. Fibre
 
 The fictional **samtel. Fibre** network is the fixed infrastructure counterpart to the company's mobile radio network. It connects regional facilities, business customers, residential buildings and selected mobile base stations.

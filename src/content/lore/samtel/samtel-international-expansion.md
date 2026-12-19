@@ -1,7 +1,8 @@
 ---
 title: "samtel. International Expansion"
 description: "The expansion of samtel. from a Slovak mobile operator into a multinational telecommunications group operating across Europe."
-category: "telecommunications/samtel"
+universe: "samtel"
+entityType: "organization"
 tags:
   - samtel.
   - International Expansion
@@ -9,7 +10,6 @@ tags:
   - Mobile Networks
   - Roaming
   - Europe
-type: "article"
 created: "2026-12-19"
 updated: "2026-12-19"
 related:

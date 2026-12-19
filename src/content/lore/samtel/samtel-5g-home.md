@@ -1,31 +1,22 @@
 ---
 title: "samtel. 5G Home"
 description: "The fictional fixed wireless broadband service that uses samtel.'s 5G network to connect homes beyond the reach of its fibre footprint."
-category: "telecommunications/samtel"
+universe: "samtel"
+entityType: "organization"
 tags:
   - samtel.
   - 5G
   - Fixed Wireless Access
   - Broadband
   - CPE
-type: "article"
 created: "2026-12-19"
 updated: "2026-12-19"
 related:
   - history-of-samtel
   - samtel-fixed-internet
   - samtel-fibre
-  - 5g-sa
-references:
-  - title: "5G System specifications"
-    url: "https://www.3gpp.org/technologies/5g-system-overview"
-    publisher: "3GPP"
-    accessed: "2026-12-19"
-  - title: "5G"
-    url: "https://en.wikipedia.org/wiki/5G"
-    publisher: "Wikipedia"
-    accessed: "2026-12-19"
 ---
+
 # samtel. 5G Home
 
 **samtel. 5G Home** is the fictional operator's fixed wireless access (FWA) service. It uses the 5G radio network to provide household broadband without requiring a fibre or copper line to every property.

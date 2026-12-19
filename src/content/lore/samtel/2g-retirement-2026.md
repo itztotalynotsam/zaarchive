@@ -42,4 +42,4 @@ The programme also removed UMTS Band III (1800 MHz), allowing the operator to re
 
 The decision was unusual in the fictional market because samtel. chose to retain 3G rather than 2G. Management cited legacy broadband equipment, voice fallback and the usefulness of UMTS 900 coverage.
 
-The event is covered in detail in [The samtel. 2G Shutdown](/articles/samtel-2g-shutdown/).
+The event is covered in detail in [The samtel. 2G Shutdown](/lore/samtel/samtel-2g-shutdown/).

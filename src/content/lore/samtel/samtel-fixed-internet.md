@@ -1,7 +1,8 @@
 ---
 title: "samtel. Fixed Internet"
 description: "The evolution of samtel.'s fictional fixed broadband business, from EGPRS rural internet to a converged fibre, LTE, 5G and satellite portfolio."
-category: "telecommunications/samtel"
+universe: "samtel"
+entityType: "organization"
 tags:
   - samtel.
   - Fixed Broadband
@@ -9,31 +10,14 @@ tags:
   - Fibre
   - LTE
   - 5G
-type: "article"
 created: "2026-12-19"
 updated: "2026-12-19"
 related:
   - history-of-samtel
   - samtel-fibre
   - samtel-5g-home
-  - fibre-to-the-home
-  - 5g-sa
-references:
-  - title: "Fibre to the x"
-    url: "https://en.wikipedia.org/wiki/Fiber_to_the_x"
-    publisher: "Wikipedia"
-    accessed: "2026-12-19"
-    note: "Real-world fixed-access terminology."
-  - title: "Passive optical network"
-    url: "https://en.wikipedia.org/wiki/Passive_optical_network"
-    publisher: "Wikipedia"
-    accessed: "2026-12-19"
-  - title: "5G System specifications"
-    url: "https://www.3gpp.org/technologies/5g-system-overview"
-    publisher: "3GPP"
-    accessed: "2026-12-19"
-    note: "Real-world 5G technical background; samtel. services are fictional."
 ---
+
 # samtel. Fixed Internet
 
 Fixed broadband has been a core part of samtel.'s fictional identity since the KolMobile era. The company did not begin as a traditional fixed-line provider. Instead, it used its mobile network to connect homes that had few alternatives, then gradually built a mixed access network of fibre, fixed wireless, microwave and satellite connectivity.
@@ -70,7 +54,7 @@ samtel. gradually moved beyond mobile-only broadband. It began deploying fibre t
 
 The strategy was selective rather than universal: fibre was built where density and construction costs justified it, while LTE remained the faster route to serve many rural homes. GPON became the principal technology in established residential fibre areas, with XGS-PON introduced for newer multi-gigabit deployments.
 
-See [samtel. Fibre](/articles/samtel-fibre/) for the fibre network's architecture and rollout.
+See [samtel. Fibre](/lore/samtel/samtel-fibre/) for the fibre network's architecture and rollout.
 
 ## 5G Home (2020 onward)
 
@@ -87,7 +71,7 @@ By 2026, samtel.'s fictional fixed broadband portfolio combines several technolo
 | Access technology | Product family | Intended role |
 |---|---|---|
 | FTTH GPON | samtel. Fibre | Established residential fibre |
-| FTTH XGS-PON | samtel. Fibre X | New multi-gigabit fibre areas |
+| FTTH XGS-PON | samtel. Fibre X | Newer multi-gigabit fibre areas |
 | FTTB | samtel. Fibre Building | Apartment buildings |
 | LTE FWA | samtel. LTE Home | Wireless broadband where fibre is absent |
 | 5G FWA | samtel. 5G Home | Higher-capacity wireless broadband |

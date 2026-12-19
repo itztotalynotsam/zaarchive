@@ -16,10 +16,6 @@ created: "2026-12-19"
 updated: "2026-12-19"
 related:
   - history-of-samtel
-  - samtel-international-expansion
-  - samtel-fixed-internet
-  - samtel-fibre
-  - samtel-5g-home
 relationships:
   - target: ludo-kolman
     type: "Founded by"
@@ -119,7 +115,7 @@ See [The samtel. 2G shutdown](/lore/samtel/2g-retirement-2026/) for the retireme
 
 samtel. SK also provides the domestic network foundation for the company's fixed broadband services. Its portfolio combines owned fibre, GPON and XGS-PON, FTTB, LTE and 5G fixed wireless access, microwave connectivity and satellite-supported services.
 
-Further information is available in [samtel. Fixed Internet](/articles/samtel-fixed-internet/), [samtel. Fibre](/articles/samtel-fibre/) and [samtel. 5G Home](/articles/samtel-5g-home/).
+Further information is available in [samtel. Fixed Internet](/lore/samtel/samtel-fixed-internet/), [samtel. Fibre](/lore/samtel/samtel-fibre/) and [samtel. 5G Home](/lore/samtel/samtel-5g-home/).
 
 ## Relationship with international samtel. operations
 
@@ -127,7 +123,7 @@ samtel. SK is the home network for subscriptions registered in Slovakia. Custome
 
 The international business is organised into regulatory regions for administration and backend operations. Those regional divisions do not restrict roaming: a Slovak subscriber can roam across the entire samtel. footprint, including the United Kingdom, France, Germany and other participating markets.
 
-See [samtel. International Expansion](/articles/samtel-international-expansion/) for the company's international MVNO operations and unified roaming model.
+See [samtel. International Expansion](/lore/samtel/samtel-international-expansion/) for the company's international MVNO operations and unified roaming model.
 
 ---
 

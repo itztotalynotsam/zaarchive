@@ -1,7 +1,8 @@
 ---
 title: "The History of samtel."
 description: "The fictional history of KolMobile and samtel., from a roaming-dependent mobile entrant to a nationwide Slovak telecommunications and broadband operator."
-category: "telecommunications/samtel"
+universe: "samtel"
+entityType: "organization"
 tags:
   - samtel.
   - Slovakia
@@ -12,7 +13,6 @@ tags:
   - UMTS
   - LTE
   - 5G
-type: "article"
 created: "2026-12-19"
 updated: "2026-12-19"
 related:
@@ -21,34 +21,8 @@ related:
   - samtel-5g-home
   - samtel-2g-shutdown
   - samtel-international-expansion
-  - 5g-sa
-  - fibre-to-the-home
-references:
-  - title: "3GPP — The Mobile Broadband Standard"
-    url: "https://www.3gpp.org/"
-    publisher: "3GPP"
-    accessed: "2026-12-19"
-    note: "Real-world standards background; samtel. and its deployments are fictional."
-  - title: "ETSI TS 25.104 — UTRA Base Station Radio Transmission and Reception"
-    url: "https://www.etsi.org/deliver/etsi_ts/125100_125199/125104/"
-    publisher: "ETSI"
-    accessed: "2026-12-19"
-    note: "UMTS radio technical background."
-  - title: "ETSI TS 25.101 — UTRA User Equipment Radio Transmission and Reception"
-    url: "https://www.etsi.org/deliver/etsi_ts/125100_125199/125101/"
-    publisher: "ETSI"
-    accessed: "2026-12-19"
-    note: "UMTS user-equipment technical background."
-  - title: "3GPP TS 25.308 — High Speed Downlink Packet Access (HSDPA)"
-    url: "https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=1171"
-    publisher: "3GPP"
-    accessed: "2026-12-19"
-  - title: "Fibre to the x"
-    url: "https://en.wikipedia.org/wiki/Fiber_to_the_x"
-    publisher: "Wikipedia"
-    accessed: "2026-12-19"
-    note: "Real-world fixed-network terminology."
 ---
+
 # The History of samtel.
 
 > *From a small independent mobile operator to a nationwide telecommunications network.*
@@ -91,7 +65,7 @@ Its first fixed internet service used EGPRS, marketed with the slogan **„Inter
 
 In 2004, the company introduced UMTS/HSDPA fixed wireless broadband, with theoretical initial targets of 14.4 Mbps downlink and 5.76 Mbps uplink. Dedicated indoor routers and external antenna options made the service more practical for rural homes.
 
-The fixed broadband business later became a major division in its own right. See [samtel. fixed internet](/articles/samtel-fixed-internet/) for its product history.
+The fixed broadband business later became a major division in its own right. See [samtel. fixed internet](/lore/samtel/samtel-fixed-internet/) for its product history.
 
 ## UMTS spectrum and HSPA
 
@@ -167,7 +141,7 @@ Kolman defended the decision in a fictional interview:
 
 > "Everyone expected us to turn off 3G first. But we looked at what our customers actually used. GSM had become a network we were maintaining mostly out of habit. UMTS still had a purpose."
 
-The decision became known internally as the 2G Network Retirement Programme. See [The samtel. 2G shutdown](/articles/samtel-2g-shutdown/).
+The decision became known internally as the 2G Network Retirement Programme. See [The samtel. 2G shutdown](/lore/samtel/samtel-2g-shutdown/).
 
 ## Modern mobile network
 
@@ -186,7 +160,7 @@ The company advertises peak 5G performance of up to 2 Gbps downlink and 500 Mbps
 
 ## International expansion
 
-After establishing its domestic network, samtel. expanded into Central and Western Europe as an MVNO. Its foreign operations used local host networks, while subscribers could roam across the entire samtel. footprint using their normal home allowances. The Slovak operation remained the exception: samtel. SK owned and operated its own radio network. See [samtel. International Expansion](/articles/samtel-international-expansion/) for the market timeline and roaming model.
+After establishing its domestic network, samtel. expanded into Central and Western Europe as an MVNO. Its foreign operations used local host networks, while subscribers could roam across the entire samtel. footprint using their normal home allowances. The Slovak operation remained the exception: samtel. SK owned and operated its own radio network. See [samtel. International Expansion](/lore/samtel/samtel-international-expansion/) for the market timeline and roaming model.
 
 ## Fixed broadband and infrastructure
 
@@ -194,7 +168,7 @@ Fixed internet has been part of the company since the EGPRS era. Its modern port
 
 The fibre network uses GPON for many established residential deployments and XGS-PON for newer multi-gigabit areas. Fibre also connects switching facilities, regional sites, data centres and selected mobile base stations.
 
-Fixed wireless remains important in places where fibre construction is uneconomical. Dedicated LTE and 5G routers, including outdoor customer equipment, extend broadband into rural homes. The company's fixed products are described in [samtel. fixed internet](/articles/samtel-fixed-internet/), [samtel. Fibre](/articles/samtel-fibre/) and [samtel. 5G Home](/articles/samtel-5g-home/).
+Fixed wireless remains important in places where fibre construction is uneconomical. Dedicated LTE and 5G routers, including outdoor customer equipment, extend broadband into rural homes. The company's fixed products are described in [samtel. Fixed Internet](/lore/samtel/samtel-fixed-internet/), [samtel. Fibre](/lore/samtel/samtel-fibre/) and [samtel. 5G Home](/lore/samtel/samtel-5g-home/).
 
 The company uses owned fibre, leased transport, microwave and a Starlink partnership. The latter covers both satellite backhaul for selected remote sites and Direct to Cell initiatives. These services supplement the terrestrial network.
 
