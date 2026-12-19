@@ -18,6 +18,19 @@ related:
   - samtel-fibre
   - samtel-5g-home
   - samtel-2g-shutdown
+  - samtel-czechia
+  - samtel-poland
+  - samtel-hungary
+  - samtel-austria
+  - samtel-germany
+  - samtel-switzerland
+  - samtel-belgium
+  - samtel-netherlands
+  - samtel-luxembourg
+  - samtel-france
+  - samtel-united-kingdom
+  - samtel-croatia
+  - samtel-estonia
 ---
 
 # samtel. International Expansion
@@ -108,6 +121,29 @@ Croatia was added to the company's wider cross-border service framework. Custome
 
 The launch was managed as a standalone national operation rather than being folded into the DACH or Benelux structures. It became samtel.'s first market in the western Balkans and its next major European expansion after the 2018 launches in France and the United Kingdom.
 
+## National operation profiles
+
+Each foreign market has its own ZAARCHIVE article and a matching entry in the samtel. lore universe. These pages document the local launch, host MNO, operating structure and place in the international group.
+
+### Active MVNO operations
+
+- [samtel. Czech Republic](/articles/samtel-czechia/) — O2 Czech Republic
+- [samtel. Poland](/articles/samtel-poland/) — Play
+- [samtel. Hungary](/articles/samtel-hungary/) — Yettel
+- [samtel. Austria](/articles/samtel-austria/) — A1
+- [samtel. Germany](/articles/samtel-germany/) — Vodafone Germany
+- [samtel. Switzerland](/articles/samtel-switzerland/) — Sunrise
+- [samtel. Belgium](/articles/samtel-belgium/) — BASE
+- [samtel. Netherlands](/articles/samtel-netherlands/) — VodafoneZiggo
+- [samtel. Luxembourg](/articles/samtel-luxembourg/) — POST Luxembourg
+- [samtel. France](/articles/samtel-france/) — SFR
+- [samtel. United Kingdom](/articles/samtel-united-kingdom/) — EE
+- [samtel. Croatia](/articles/samtel-croatia/) — Telemach Hrvatska
+
+### Former operation
+
+- [samtel. Estonia](/articles/samtel-estonia/) — former Tele2 Estonia host; closed in 2015 following the wholesale agreement's termination and customer transfer to Telia Estonia.
+
 ## One brand, multiple host networks
 
 Despite operating through different wholesale partners, samtel. maintained a consistent international identity.
@@ -136,7 +172,8 @@ Outside Slovakia, samtel. operates as an MVNO. It does not own the radio access 
 | Netherlands | VodafoneZiggo |
 | Luxembourg | POST Luxembourg |
 | France | SFR |
-| United Kingdom | EE |\n| Croatia | Telemach Hrvatska |
+| United Kingdom | EE |
+| Croatia | Telemach Hrvatska |
 
 The Estonian operation originally used **Tele2 Estonia** as its host network. After Tele2 ended the wholesale partnership in 2015 and samtel. failed to secure an alternative host agreement, the operation closed. The customer-transfer arrangement with Telia Estonia was an exit arrangement, not a continuation of samtel. as an MVNO on Telia.
 
@@ -153,7 +190,8 @@ samtel. organised its international business around regulatory and operational s
 | Central Europe | Czech Republic, Poland |
 | DACH | Germany, Austria, Switzerland |
 | Benelux | Belgium, Netherlands, Luxembourg |
-| Western Europe | France |\n| Southeast Europe | Croatia |
+| Western Europe | France |
+| Southeast Europe | Croatia |
 | United Kingdom | United Kingdom |
 | Hungary | Hungary |
 | Slovakia | Slovakia |
