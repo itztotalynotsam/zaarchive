@@ -1,6 +1,6 @@
 ---
 title: "The Merčiak Transcript"
-description: "A preserved transcription of the widely shared recording involving commentator Merčiak and a production crew member identified as Braňo."
+description: "An expanded transcription of the widely shared recording involving commentator Merčiak and production crew members Braňo and Paľo."
 category: "internet-culture-lore/internet-folklore"
 tags:
   - Slovak Internet Culture
@@ -19,7 +19,7 @@ infobox:
     - label: "Language"
       value: "Slovak"
     - label: "Speakers identified in the transcript"
-      value: "Merčiak and Braňo"
+      value: "Merčiak, Braňo and Paľo"
     - label: "Recording date"
       value: "Not established in the submitted material"
     - label: "Recording source"
@@ -28,7 +28,7 @@ infobox:
       value: "“Paráda, super, ďakujem pekne, to je všetko.”"
 ---
 
-The **Merčiak transcript** preserves a heated exchange between commentator Merčiak and a production crew member identified in the recording as **Braňo**. The conversation concerns communication during a live broadcast, including a timing or on-screen information issue that Merčiak believes has left him saying something incorrect on air.
+The **Merčiak transcript** preserves a heated exchange between commentator Merčiak and production crew members identified in the supplied transcription as **Braňo** and **Paľo**. The conversation concerns communication during a live broadcast, including a timing or on-screen information issue that Merčiak believes has left him saying something incorrect on air.
 
 The recording became memorable for the contrast between the tense exchange behind the broadcast and its abrupt, almost matter-of-fact sign-off.
 
@@ -36,11 +36,15 @@ The recording became memorable for the contrast between the tense exchange behin
 
 This page records a transcription supplied to ZAARCHIVE. The original recording URL and its recording date were not included with the submitted material, so neither is asserted here. The transcript has not been independently checked against the original audio by the archive.
 
-Speaker labels follow the supplied transcription. Braňo is identified only by that name; his full identity and role have not been established. Paľo is mentioned in the wider discussion but is not identified as a speaker in this transcript. The marker `*untranscriptedable*` is retained where the supplied transcription could not make out a phrase. The fragment “OHLASU” is left incomplete rather than guessed.
+Speaker labels follow the supplied transcription. Braňo and Paľo are identified only by those names; their full identities and precise production roles have not been independently established. The marker `*untranscriptedable*` is retained where the supplied transcription could not make out a phrase.
 
 The exchange contains strong language. It is reproduced as part of the historical record, not as an endorsement of the language used.
 
 ## Transcript
+
+**Paľo:**
+
+> No môžeš
 
 **Merčiak:**
 
@@ -60,7 +64,7 @@ The exchange contains strong language. It is reproduced as part of the historica
 
 **Merčiak:**
 
-> ČO RIEŠIŠ, AKÉ VECY RIEŠIŠ? OHLASU…
+> ČO RIEŠIŠ, AKÉ VECY RIEŠIŠ? OHLASUJEŠ NA OPČKO SI TO ZOBERTE.
 
 **Braňo:**
 
@@ -84,11 +88,7 @@ The exchange contains strong language. It is reproduced as part of the historica
 
 **Merčiak:**
 
-> no dobre, okej, tak nabudúce vieš keď tam buďe kokotina svietiť a Merčiak povie pičovinu tak ho v tom nechajte sa vykupať
-
-**Merčiak:**
-
-> paráda, super, ďakujem pekne, to je všetko.
+> no dobre, okej, tak nabudúce vieš keď tam buďe kokotina svietiť a Merčiak povie pičovinu tak ho v tom nechajte sa vykupať paráda, super ďakujem pekne, to je všetko.
 
 *End of recording.*
 
@@ -98,4 +98,4 @@ The final line changes the tone of the recording. After the argument, Merčiak c
 
 ## Transcription limitations
 
-This is a contributor-supplied transcript, not a certified transcript. Capitalisation, spelling and punctuation are preserved substantially as submitted, including inconsistent casing. Overlapping speech and unclear words may affect the exact wording. The incomplete “OHLASU…” fragment and the unclear phrase marked above should not be treated as fully recovered speech.
+This is a contributor-supplied transcript, not a certified transcript. Capitalisation, spelling and punctuation are preserved substantially as submitted, including inconsistent casing. Overlapping speech and unclear words may affect the exact wording. The unclear phrase marked `*untranscriptedable*` should not be treated as recovered speech.
