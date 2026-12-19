@@ -98,6 +98,16 @@ The British launch also attracted attention from the international telecommunica
 
 By the end of 2018, samtel. had established operations across much of Central and Western Europe.
 
+## Croatia joins the network (2025)
+
+In 2025, samtel. entered **Croatia**, extending its footprint into Southeast Europe. The Croatian operation launched as an MVNO using **Telemach Hrvatska** as its host mobile network operator.
+
+The agreement gave samtel. access to an established Croatian radio network without requiring the company to build its own mobile infrastructure in the country. Subscribers received samtel.-branded SIMs and plans, with local pricing, customer support and regulatory arrangements adapted for the Croatian market.
+
+Croatia was added to the company's wider cross-border service framework. Customers with Croatian samtel. subscriptions could use other samtel. operations while travelling, and visitors from other samtel. markets could use the Croatian operation as a visited network under the group's unified roaming arrangement.
+
+The launch was managed as a standalone national operation rather than being folded into the DACH or Benelux structures. It became samtel.'s first market in the western Balkans and its next major European expansion after the 2018 launches in France and the United Kingdom.
+
 ## One brand, multiple host networks
 
 Despite operating through different wholesale partners, samtel. maintained a consistent international identity.
@@ -126,7 +136,7 @@ Outside Slovakia, samtel. operates as an MVNO. It does not own the radio access 
 | Netherlands | VodafoneZiggo |
 | Luxembourg | POST Luxembourg |
 | France | SFR |
-| United Kingdom | EE |
+| United Kingdom | EE |\n| Croatia | Telemach Hrvatska |
 
 The Estonian operation originally used **Tele2 Estonia** as its host network. After Tele2 ended the wholesale partnership in 2015 and samtel. failed to secure an alternative host agreement, the operation closed. The customer-transfer arrangement with Telia Estonia was an exit arrangement, not a continuation of samtel. as an MVNO on Telia.
 
@@ -143,12 +153,12 @@ samtel. organised its international business around regulatory and operational s
 | Central Europe | Czech Republic, Poland |
 | DACH | Germany, Austria, Switzerland |
 | Benelux | Belgium, Netherlands, Luxembourg |
-| Western Europe | France |
+| Western Europe | France |\n| Southeast Europe | Croatia |
 | United Kingdom | United Kingdom |
 | Hungary | Hungary |
 | Slovakia | Slovakia |
 
-Estonia remained a former market following its 2015 closure.
+Estonia remained a former market following its 2015 closure. Croatia joined the active footprint in 2025.
 
 The regional structure allowed countries to share SIM provisioning, billing infrastructure, customer-management systems and other backend services where regulations permitted.
 
@@ -182,6 +192,6 @@ The company owned and operated its physical mobile infrastructure in Slovakia, w
 
 This hybrid model allowed samtel. to maintain direct control over its domestic network while expanding internationally without the enormous capital expenditure associated with building radio infrastructure in every country.
 
-The Estonian withdrawal demonstrated the risks of wholesale dependency, but it did not stop the company's wider expansion.
+The Estonian withdrawal demonstrated the risks of wholesale dependency, but it did not stop the company's wider expansion. The 2025 Croatian launch, hosted by Telemach Hrvatska, showed that samtel. continued to add markets through wholesale partnerships.
 
 Instead, samtel. continued developing a unified international service built around one principle: **customers should not have to think about borders when using samtel.**
