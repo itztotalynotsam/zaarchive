@@ -110,6 +110,30 @@ The company did not attempt to impose an identical product on every market. Inst
 
 This distinction became central to samtel.'s international strategy.
 
+## International host network partners
+
+Outside Slovakia, samtel. operates as an MVNO. It does not own the radio access networks used by its subscribers in these markets; instead, it purchases wholesale access from established mobile network operators. The following table records the fictional host-network partnerships used by the international operations.
+
+| Country | samtel. host MNO |
+|---|---|
+| Czech Republic | O2 Czech Republic |
+| Poland | Play |
+| Hungary | Yettel |
+| Austria | A1 |
+| Germany | Vodafone Germany |
+| Switzerland | Sunrise |
+| Belgium | BASE |
+| Netherlands | VodafoneZiggo |
+| Luxembourg | POST Luxembourg |
+| France | SFR |
+| United Kingdom | EE |
+
+The Estonian operation originally used **Tele2 Estonia** as its host network. After Tele2 ended the wholesale partnership in 2015 and samtel. failed to secure an alternative host agreement, the operation closed. The customer-transfer arrangement with Telia Estonia was an exit arrangement, not a continuation of samtel. as an MVNO on Telia.
+
+These partnerships are distinct from samtel.'s international roaming arrangements. A host MNO provides the underlying radio network in a country; the samtel. roaming framework allows subscribers whose home subscriptions are registered in other samtel. countries to use a local samtel. operation while travelling.
+
+Slovakia is deliberately excluded from this MVNO list. **samtel. SK owns and operates its domestic mobile network**, with O2 Slovakia as its national roaming partner. It has no national roaming access through Orange Slovensko or Slovak Telekom.
+
 ## Regional operations
 
 samtel. organised its international business around regulatory and operational similarities rather than simply treating each country as an isolated subsidiary.
