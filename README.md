@@ -59,6 +59,7 @@ npm test               # Vitest unit tests
 npx playwright install chromium   # first time only
 npm run test:e2e       # Playwright end-to-end + accessibility tests (needs a build)
 npm run verify:links   # validate every link, asset, fragment and endpoint in dist/
+npm run ci             # everything CI runs: unit tests → build → links → e2e
 ```
 
 `npm run test:e2e` starts `astro preview` automatically if no server is already listening on port 4321; run `npm run build` first. Set `E2E_PORT` to use a different port. Do **not** run `npm run dev` for end-to-end tests — the tests exercise the production build under the `/zaarchive` base path.
@@ -69,6 +70,7 @@ npm run verify:links   # validate every link, asset, fragment and endpoint in di
 .
 ├─ .github/workflows/pages.yml     CI: test → build → verify → e2e → deploy Pages
 ├─ docs/authoring.md               Full authoring guide (frontmatter, lore, images, checks)
+├─ LICENSE                         MIT License
 ├─ public/                         favicon.svg, og-default.png, .nojekyll
 ├─ scripts/
 │  ├─ check-links.mjs              Offline validator for the built site
@@ -160,6 +162,8 @@ All internal links are generated with the `/zaarchive` base prefix. Authored Mar
 
 Read **[docs/authoring.md](docs/authoring.md)** for the complete guide (every frontmatter field, link rules, images, categories, universes, lore records, validation and troubleshooting) or `/contribute/` on the live site for the short version.
 
+**Contributing:** the preferred route is a pull request with a Markdown file. You can also get in touch on Discord (`https://discord.com/users/1183130437858643978`) or by email at `samtel.github@proton.me`.
+
 The shortest possible article:
 
 ```md
@@ -191,23 +195,48 @@ Save it as `src/content/articles/my-new-topic.md`, run `npm run build`, and it a
 | `npm run verify:links` | Walks every built HTML page and validates internal links, assets, `srcset`, stylesheet/inline URLs, fragment anchors, canonical URLs, `target="_blank"` safety, base-path prefixes, local-dev URL leakage, sitemap coverage, `robots.txt`, `llms.txt`, `archive-index.json`, `graph.json`, `search-index.json`, and raw Markdown files. External URLs are counted, never fetched, so the check is deterministic and offline-safe. |
 | `npm run test:e2e` | Playwright against the production preview: homepage sections and stats, header/mobile menu, 404, categories and nested shelves, article directory filtering, tag chips, article rendering (infobox, TOC anchors, code copy, table scroll wrapper, internal/external links, references, backlinks, JSON-LD, raw Markdown), lore pages (banner, relationships, timeline, universe illustration, search isolation), search (idle laziness, local results without Wikipedia contact, qualifiers, prefix/typo, zero-match fallback with required strings, loading/error/empty/Wikipedia-only states, index failure, request parameters, snippet sanitisation, new-tab links), responsive overflow at 360/390/1024 px, reduced-motion aurora, skip link, and axe-core WCAG 2.x A/AA scans on all key pages and dynamic states. Wikipedia calls are mocked with `page.route` — tests never depend on the real API. |
 
-## Deployment to GitHub Pages
+## Deploying to GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` runs on pushes to `main`, pull requests and manual dispatch:
+**Deployment is a push to `main`.** The workflow at `.github/workflows/pages.yml` runs unit tests, the production build, link validation, and the Playwright/axe suite. If everything passes on `main`, it uploads `dist/` and publishes it with GitHub Actions. Pull requests run the same checks without deploying.
 
-1. `npm ci`, `npm test`, `npm run build`, `npm run verify:links`
-2. installs Chromium and runs `npm run test:e2e` (build + link verification + tests must all pass)
-3. on `main` (not pull requests), uploads `dist/` as the Pages artifact and deploys it with `actions/deploy-pages`
+- **Live site:** https://itztotalynotsam.github.io/zaarchive/
+- **Repository:** https://github.com/itztotalynotsam/zaarchive
 
-One-time repository setup:
+### First deploy (two steps)
 
-1. Push this repository to GitHub as `itztotalynotsam/zaarchive` on branch `main` (`.nvmrc` selects Node 24).
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push to `main` (or run the workflow manually). The site deploys to `https://itztotalynotsam.github.io/zaarchive/`.
+1. **One-time GitHub setting:** open **Settings → Pages → Build and deployment** at https://github.com/itztotalynotsam/zaarchive/settings/pages and set **Source** to **GitHub Actions**. (On free plans the repository must be public. No secrets, environment variables or branch configuration are needed.)
+2. **Push `main`:**
 
-`public/.nojekyll` is included so GitHub Pages serves files/directories beginning with an underscore and all raw assets without Jekyll processing.
+   ```bash
+   git push -u origin main
+   ```
 
-**Moving to another repository or domain?** Edit `site.config.mjs`: `siteUrl` is the origin (no path), `base` is the project path (for example `/zaarchive`; use `''` for a user site at the origin root), and `repoUrl` points at the repository for “edit on GitHub” links. Every page URL, canonical link, JSON endpoint, sitemap entry, raw link and test expectation derives from those values (run `npm run build && npm run verify:links && npm run test:e2e` after changing them). Note that end-to-end tests assert the `/zaarchive` base path.
+   The `origin` remote is already configured in this clone. If you are starting from a fresh clone without a remote:
+
+   ```bash
+   git remote add origin https://github.com/itztotalynotsam/zaarchive.git
+   git push -u origin main
+   ```
+
+Then watch the **Actions** tab. The first run takes a few minutes because it installs Chromium and runs the full test suite; when the job turns green, the site is live at the URL above. Every later push to `main` redeploys automatically, a pull request is checked without deploying, and **Actions → Build, test and deploy to GitHub Pages → Run workflow** re-deploys on demand.
+
+### What the workflow does
+
+1. Sets up Node 24 from `.nvmrc` and runs `npm ci`.
+2. Runs `npm test`, `npm run build`, `npm run verify:links`, installs Chromium and runs `npm run test:e2e`.
+3. On `main` only: configures Pages, uploads `dist/` (including `public/.nojekyll`, so `_astro/` assets and raw files are served without Jekyll), and deploys with `actions/deploy-pages`.
+
+Run `npm run ci` locally before pushing to execute the same checks in one command. The site is fully static: there is no server, database or upload step to manage.
+
+### Using a different owner, repository name or domain
+
+Edit `site.config.mjs`:
+
+- `siteUrl` — the origin only, for example `https://itztotalynotsam.github.io` (no path).
+- `base` — the project path, for example `/zaarchive`; use `''` for a user site served at the origin root or a custom domain.
+- `repoUrl` — the repository used by “edit on GitHub” links.
+
+Every page URL, canonical link, JSON endpoint, sitemap entry, raw link and `robots.txt` line derives from those values. The workflow itself is repository-agnostic. After changing them, run `npm run build && npm run verify:links && npm run test:e2e`. Note that the end-to-end helper (`tests/e2e/helpers.ts`) asserts the `/zaarchive` base path, so update it if you deploy under a different path. For a custom domain, also add `CNAME` to `public/` and set the domain in Settings → Pages.
 
 ## Design notes
 
@@ -227,4 +256,4 @@ One-time repository setup:
 
 ## Content and licensing
 
-Original articles, lore, illustrations and code in this repository were written for ZAARCHIVE. External sources cited in references belong to their respective authors. Wikipedia search results are provided by Wikipedia under CC BY-SA 4.0 and are only displayed live from the public API. Add a `LICENSE` file before distributing the repository if you want to state explicit reuse terms.
+Original articles, lore, illustrations and code in this repository were written for ZAARCHIVE, and the repository is released under the [MIT License](LICENSE). External sources cited in references belong to their respective authors. Wikipedia search results are provided by Wikipedia under CC BY-SA 4.0 and are only displayed live from the public API.
