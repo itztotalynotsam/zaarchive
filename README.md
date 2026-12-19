@@ -2,293 +2,252 @@
 
 **Everything has a place in history.**
 
-ZAARCHIVE is an independent, expandable knowledge repository for technology, telecommunications, science, internet culture and folklore, random curiosities, and clearly-labelled fictional worlds. It is a fully static website built with [Astro](https://astro.build/), Markdown, TypeScript and CSS, designed to be published on GitHub Pages at:
+ZAARCHIVE is an independent, expandable knowledge archive for technology, telecommunications, science, computing, internet culture, history, and clearly labelled fictional worlds. It is designed to preserve useful information, document things worth remembering, and connect related topics in one searchable place.
 
-**https://itztotalynotsam.github.io/zaarchive/**
+**Live website:** https://itztotalynotsam.github.io/zaarchive/  
+**Source code and contributions:** https://github.com/itztotalynotsam/zaarchive
 
-There is no backend, database, paid API, analytics or visitor tracking. Everything is generated at build time and served as static files.
+ZAARCHIVE is a static website built with Astro, TypeScript, Markdown and CSS. Its content is stored in the repository as readable Markdown and YAML files.
 
 ---
 
-## What is in the archive
+## Explore the archive
 
-| Collection | Count | Where |
-| --- | --- | --- |
-| Articles | 62 | `src/content/articles/*.md` → `/zaarchive/articles/<slug>/` |
-| Categories | 17 | `src/content/categories/**/*.yaml` → `/zaarchive/categories/<path>/` |
-| Fictional universes | 2 | `src/content/universes/*.yaml` → `/zaarchive/lore/<universe>/` |
-| Fictional lore records | 28 | `src/content/lore/<universe>/*.md` → `/zaarchive/lore/<universe>/<slug>/` |
+ZAARCHIVE contains several kinds of material:
 
-Sample topics include telecom (Orange Slovakia, 5G SA, Slovak telecom market, submarine cables, 2G sunset, Wangiri scams), science (Aurora Borealis, Banana Equivalent Dose, Wow! Signal), internet folklore (Million Dollar Homepage, Hampster Dance, Boaty McBoatface, the egg that broke the internet, “the dress”), history (Great Emu War, Antikythera Mechanism, history of encyclopedias), computing (RISC-V, RAG, digital preservation, rubber-duck debugging, QR codes, keyboard shortcuts, CAPTCHA, URL shortening, 404 errors, open source licenses, Bitcoin origins, cookie consent laws), meta documentation (ZAARCHIVE Itself, Why I Built ZAARCHIVE), and fictional universes (**The Halcyon Reach** and **samtel.**).
+- **Articles** — researched, sourced entries about real-world topics, from mobile networks and satellite television to science, computing, history and internet culture.
+- **Categories** — a nested, data-driven system for browsing related subjects.
+- **Fictional lore** — a separate space for invented companies, people, places, events and universes. Fictional records are labelled so they are not confused with real-world history.
+- **Reference data** — machine-readable indexes, a knowledge graph, raw Markdown versions and other resources for people and tools.
 
-Every article and lore record is also available as raw Markdown (`/articles/<slug>.md`, `/lore/<universe>/<slug>.md`).
+The archive changes as new material is added. For the current collection, browse the [website](https://itztotalynotsam.github.io/zaarchive/) or the content directories in `src/content/`.
 
-## Features
+### A few topics
 
-- **Dark aurora design** — palette `#080D17`, `#101C28`, `#75E6B1`, `#55BFEA`, `#E5F0F5`, `#8295A9`; IBM Plex Sans and JetBrains Mono; animated ASCII aurora canvas and ASCII ZAARCHIVE wordmark. The aurora paints one static frame when `prefers-reduced-motion` is set and pauses while the tab is hidden.
-- **Local-first search** — a build-time [MiniSearch](https://github.com/lucaong/minisearch) index lazy-loaded only on the search page. Supports partial/prefix words, small typos, AND semantics, tag/category qualifiers (`tag:"Funny"`, `category:"Mobile Networks"`), filter-only queries and lore aliases.
-- **Wikipedia fallback** — only when nothing matches locally, or when the visitor explicitly chooses “Wikipedia only”. The browser calls the official MediaWiki Search API directly (`origin=*`), snippets are sanitised to plain text plus `<mark>`, results are always labelled, attributed (CC BY-SA 4.0), opened in a new tab, and never merged into the local index. Direct Wikipedia search is always available.
-- **Markdown authoring** — tables, figures with captions, Shiki syntax highlighting, copy buttons, internal/external links, references, auto table of contents, infoboxes, tags, dates, related entries and backlinks.
-- **Data-driven nested categories** — categories are YAML manifests whose path is their identity. Nothing about the category tree is hardcoded in UI components.
-- **Separate fictional lore namespace** — `/lore/<universe>/<slug>/` with a visible “Fictional record” banner, universes, entity types, typed relationships, timelines, aggregated universe timelines, aliases, sources and graph data. A real-world article category “Fictional Lore” exists for *writing about* fiction and is kept distinct.
-- **AI and machine discovery** — `/llms.txt`, `/archive-index.json`, `/search-index.json`, `/graph.json`, `/sitemap.xml`, `/robots.txt`, stable canonical URLs, JSON-LD and raw `.md` twins.
-- **Accessibility and responsiveness** — skip link, landmarks, keyboard-friendly menus, focusable table scroll regions, reduced-motion support, no horizontal overflow down to 360 px, verified with axe-core (WCAG 2.x A/AA).
-- **Quality gates** — 51 Vitest unit tests, 50 Playwright end-to-end and accessibility tests, a thorough offline link/asset/endpoint validator, and a reproducible GitHub Actions deployment.
+The archive covers Slovak telecommunications and operators, mobile-network technology, spectrum, 5G, satellite television, internet infrastructure, science, digital culture, computing, historical curiosities and more. Its fictional collections include **samtel.** and **The Halcyon Reach**.
 
-## Tech stack
+## What makes it different?
 
-- [Astro 7](https://astro.build/) with static output and the content layer
-- Markdown via `@astrojs/markdown-remark` with custom remark/rehype plugins
-- TypeScript, strict `astro check`
+- **A searchable knowledge archive.** Find entries through local search, browse categories, follow related articles and explore backlinks.
+- **A separate fictional namespace.** Real-world articles and invented lore are kept apart, with clear labels and structured relationships.
+- **Readable source content.** Articles and lore are Markdown files; categories and universe definitions use YAML.
+- **References and context.** Articles can include citations, infoboxes, related entries, tags, dates and a table of contents.
+- **Open machine-readable data.** The site publishes `llms.txt`, JSON indexes, a typed knowledge graph, a sitemap and raw Markdown endpoints.
+- **A distinctive interface.** A dark, aurora-inspired design uses an ASCII identity, mint and blue accents, and monospace details.
+- **No account required.** Visitors can browse the archive without signing in.
+
+## Search and Wikipedia fallback
+
+Search starts with ZAARCHIVE's own index. It supports partial words, small typos, and category or tag qualifiers. If there is no local match, the search page can offer results from Wikipedia through its public MediaWiki API.
+
+Wikipedia results are fetched directly by the visitor's browser, clearly identified and kept separate from ZAARCHIVE's own content. They are not silently copied into the archive. A direct Wikipedia search option remains available.
+
+Wikipedia content is available under the [Creative Commons Attribution-ShareAlike 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/). See the relevant Wikipedia pages for their individual attribution and licensing details.
+
+## Fictional worlds and lore
+
+Invented material belongs in the lore collection, not among factual articles.
+
+Each universe has its own manifest and its own records. Lore entries can describe characters, organisations, locations, events, objects and concepts. Typed relationships and timelines connect records and support universe-level browsing.
+
+The **Fictional record** label is an important distinction: a fictional company or event may be documented in detail, but it is not presented as real-world fact.
+
+## AI use and transparency
+
+ZAARCHIVE is a human-directed project that uses AI tools as assistants in its research, writing and development workflows. AI involvement is disclosed here because readers and contributors should be able to understand how material is produced.
+
+AI systems used in the project include:
+
+- **ChatGPT by OpenAI** — including GPT-6 (the assistant used for this README update).
+- **DeepSeek 4.1 Flash** — used as an AI assistant for project work.
+- **NVIDIA Nemotron models** — multiple Nemotron models and variants have been used; this disclosure intentionally covers the Nemotron family rather than implying that only one model was involved.
+
+Depending on the task, AI assistance may include brainstorming, outlining, research assistance, drafting or rewriting text, suggesting references, generating or reviewing code, debugging, and helping structure fictional lore. Not every tool is used for every contribution, and not every article is AI-generated.
+
+**AI output is not automatically authoritative.** Models can make mistakes, invent details, misread sources or provide outdated information. References should be checked against their original sources, especially for factual, historical, technical or time-sensitive claims. A citation is not proof that the cited source supports the sentence beside it.
+
+Human direction remains central to the project: the project owner chooses topics, provides context and source material, reviews contributions, decides what is accepted, and controls publication. AI tools do not independently own the archive or make final editorial decisions. The use of AI does not remove the need for attribution, fact-checking, copyright awareness or responsible editing.
+
+Fictional lore may intentionally contain invented facts within its own universe. It should remain clearly separated from factual articles.
+
+If you notice an error, questionable citation or unclear AI-assisted passage, please raise it through the repository's contribution process.
+
+## Technology
+
+ZAARCHIVE is built with:
+
+- [Astro](https://astro.build/) for static site generation and content collections
+- TypeScript for application and content tooling
+- Markdown and YAML for archive content and metadata
 - [MiniSearch](https://github.com/lucaong/minisearch) for local search
 - [Vitest](https://vitest.dev/) for unit tests
-- [Playwright](https://playwright.dev/) + [@axe-core/playwright](https://github.com/dequelabs/axe-core-npm) for end-to-end and accessibility tests
-- `sharp` for the original sample illustrations generated by `scripts/generate-assets.mjs`
+- [Playwright](https://playwright.dev/) and [axe-core](https://github.com/dequelabs/axe-core-npm) for browser and accessibility testing
+- GitHub Actions and GitHub Pages for automated checks and hosting
 
-**Requirements:** Node.js `>=22.23.4` (CI and `.nvmrc` use Node 24) and npm. No environment variables are needed.
+The site is generated at build time and served as static files. There is no application database or custom server required to browse it.
 
-## Quick start
+### Privacy
+
+The project itself does not require visitor accounts and does not operate a custom analytics or tracking backend. The optional Wikipedia fallback makes a browser-direct request to Wikipedia when a visitor uses that feature. GitHub Pages and other infrastructure providers may process ordinary technical request data under their own policies.
+
+## Run it locally
+
+### Requirements
+
+- Node.js compatible with the `engines` field in `package.json` (the repository's CI uses Node 24)
+- npm
+- Git
+
+### Setup
 
 ```bash
-npm ci                 # install exact dependencies
-npm run dev            # local dev server (drafts included)
-npm run build          # astro check + production build into dist/
-npm run preview        # serve dist/ at http://localhost:4321/zaarchive/
-npm run check          # type / Astro diagnostics only
-npm test               # Vitest unit tests
-npx playwright install chromium   # first time only
-npm run test:e2e       # Playwright end-to-end + accessibility tests (needs a build)
-npm run verify:links   # validate every link, asset, fragment and endpoint in dist/
-npm run ci             # everything CI runs: unit tests → build → links → e2e
+git clone https://github.com/itztotalynotsam/zaarchive.git
+cd zaarchive
+npm ci
+npm run dev
 ```
 
-`npm run test:e2e` starts `astro preview` automatically if no server is already listening on port 4321; run `npm run build` first. Set `E2E_PORT` to use a different port. Do **not** run `npm run dev` for end-to-end tests — the tests exercise the production build under the `/zaarchive` base path.
+The Astro development server will print its local address in the terminal.
 
-## Project structure
+### Useful commands
+
+```bash
+npm ci                 # install locked dependencies
+npm run dev            # start the development server
+npm run check          # run Astro and TypeScript diagnostics
+npm test               # run unit tests
+npm run build          # validate content and build the production site
+npm run verify:links   # validate links and assets in the built site
+npx playwright install chromium
+npm run test:e2e       # run browser and accessibility tests
+npm run ci             # run the complete CI sequence
+npm run preview        # preview the production build
+```
+
+Run `npm run build` before `npm run verify:links` or `npm run test:e2e`. End-to-end tests exercise the production build, not the development server.
+
+## Project layout
 
 ```text
 .
-├─ .github/workflows/pages.yml     CI: test → build → verify → e2e → deploy Pages
-├─ docs/authoring.md               Full authoring guide (frontmatter, lore, images, checks)
-├─ LICENSE                         MIT License
-├─ public/                         favicon.svg, og-default.png, .nojekyll
-├─ scripts/
-│  ├─ check-links.mjs              Offline validator for the built site
-│  └─ generate-assets.mjs          Generates the original WebP illustrations + OG image
-├─ src/
-│  ├─ assets/images/               Content images processed by Astro
-│  ├─ components/                  Layout, cards, TOC, infobox, references, search UI…
-│  ├─ content/
-│  │  ├─ articles/*.md             Articles (filename = slug = permanent URL)
-│  │  ├─ categories/**/*.yaml      Category manifests (path = category ID)
-│  │  ├─ lore/<universe>/*.md      Fictional lore records
-│  │  └─ universes/*.yaml          Fictional universe manifests
-│  ├─ content.config.ts            Astro collections (articles, lore)
-│  ├─ layouts/BaseLayout.astro     Head/meta/JSON-LD, aurora, header, footer
-│  ├─ lib/
-│  │  ├─ archive.ts                Loads + validates content, backlinks, graph, stats
-│  │  ├─ categories.ts             Category tree builder
-│  │  ├─ graph.ts                  Graph types + Markdown link extraction
-│  │  ├─ markdown/links.mjs        Remark plugin: prefix base to internal links
-│  │  ├─ markdown/enhance.mjs      Rehype plugin: external links, figures, tables, images
-│  │  ├─ schemas.ts                Zod schemas + validation rules
-│  │  ├─ search.ts                 Query parser, shared tokenizer, local search, Wikipedia URLs
-│  │  ├─ search-index.ts           Serialisable search documents
-│  │  └─ text.ts / url.ts / labels.ts / images.ts
-│  ├─ pages/                       Routes, raw Markdown endpoints, JSON/XML/text endpoints
-│  ├─ scripts/                     Client scripts: aurora, site enhancements, filters, search
-│  └─ styles/                      base.css, components.css, prose.css, responsive.css, extras.css
-├─ tests/
-│  ├─ unit/                        Vitest tests (search, markdown plugins, categories, text)
-│  └─ e2e/                         Playwright tests (navigation, articles, lore, search, a11y, quality)
-├─ astro.config.mjs                Astro config, base path, unified Markdown processor
-├─ site.config.mjs                 Site name, URL, base, repo, Wikipedia settings
-└─ playwright.config.ts / vitest.config.ts
+├── .github/workflows/       GitHub Actions checks and Pages deployment
+├── docs/                    Authoring and contributor documentation
+├── public/                  Static public assets and crawler files
+├── scripts/                 Build and validation helpers
+├── src/
+│   ├── assets/images/       Content images
+│   ├── components/          Reusable interface components
+│   ├── content/
+│   │   ├── articles/        Real-world articles (*.md)
+│   │   ├── categories/      Nested category manifests (*.yaml)
+│   │   ├── lore/            Fictional records, grouped by universe
+│   │   └── universes/       Fictional universe manifests
+│   ├── layouts/             Page layouts
+│   ├── lib/                 Content, category, graph and search logic
+│   ├── pages/               Site routes and data endpoints
+│   ├── scripts/             Browser-side functionality
+│   └── styles/              Site stylesheets
+├── tests/
+│   ├── unit/                Vitest tests
+│   └── e2e/                 Playwright tests
+├── astro.config.mjs
+├── site.config.mjs
+└── package.json
 ```
 
-## Routes and endpoints
+For the exact content fields, link conventions, image handling and lore schemas, read **[docs/authoring.md](docs/authoring.md)**.
 
-| Route | Description |
-| --- | --- |
-| `/` | Homepage: ASCII branding, aurora, global search, stats, popular categories, featured articles, recently added, recently updated documentation, open data links. |
-| `/articles/` | Article directory with client-side filtering by keyword, category and type. Full list works without JavaScript. |
-| `/articles/<slug>/` | Article page: infobox, TOC, prose, references, tags, raw link, related articles, backlinks. |
-| `/articles/<slug>.md` | Raw Markdown twin (frontmatter + body). |
-| `/categories/` | Data-driven category directory with nested shelves and tags. |
-| `/categories/<id>/…/` | Category page with subcategories, all entries in the branch, and search link. |
-| `/lore/` | Overview of the fictional namespace and its universes. |
-| `/lore/<universe>/` | Universe page with illustration, entity groups, aggregated timeline. |
-| `/lore/<universe>/<slug>/` | Fictional record with banner, infobox, relationships, timeline, in-universe sources, related records, backlinks. |
-| `/lore/<universe>/<slug>.md` | Raw Markdown twin of a lore record. |
-| `/search/` | Local-first search with `?q=` and optional `&mode=wiki`. |
-| `/contribute/` | Human-facing contribution guide. |
-| `/llms.txt` | Compact Markdown map of the archive for language models and agents. |
-| `/archive-index.json` | Machine-readable archive index: stats, articles, lore, categories, universes, backlinks, site URLs. |
-| `/search-index.json` | Serialized MiniSearch index (same payload the browser loads). |
-| `/graph.json` | Typed knowledge graph: nodes (articles, lore, categories, universes) and edges (`internal-link`, `related`, `relationship`, `category-membership`). |
-| `/sitemap.xml`, `/robots.txt` | Crawler metadata; 404 is excluded from the sitemap. |
-| `/404.html` | Branded not-found page with search. |
+## Contributing
 
-All internal links are generated with the `/zaarchive` base prefix. Authored Markdown uses base-less paths (for example `[5G SA](/articles/5g-sa/)`); the build adds the prefix and fails if a linked article, lore record, universe, category or static route does not exist.
+Contributions are welcome. ZAARCHIVE is designed so that content can be added without a CMS: a typical contribution is a Markdown or YAML file followed by a pull request.
 
-## Search design
+### What can be contributed?
 
-1. On `/search/`, the local index is **not** downloaded while the page is idle. It is fetched on the first local query and reused afterwards.
-2. `parseSearchQuery` splits free text from qualifiers:
-   - `tag:"Internet Folklore"` / `tag:funny`
-   - `category:"Telecommunications"` / `category:"Mobile Networks"`
-   - Free words combine with AND; prefixes and small typos are accepted.
-3. The tokenizer and MiniSearch options are shared by the build-time indexer and the browser so the serialized index loads correctly.
-4. If local results exist they are shown; Wikipedia is not contacted. The direct “Search Wikipedia” link and “Wikipedia only” mode stay available at all times.
-5. If local results are empty (or the index fails to load), the page shows the exact required copy:
-   - `No matching article in ZAARCHIVE. Try searching Wikipedia.`
-   - `Missing from ZAARCHIVE? Consider documenting this topic.`
-   and asks Wikipedia automatically.
-6. Wikipedia results are fetched by the visitor's browser from `https://en.wikipedia.org/w/api.php` with the official search parameters and `origin=*`. Snippets are rebuilt from parsed text as text nodes and `<mark>` elements only — no remote HTML is injected. Every result links to `https://en.wikipedia.org/wiki/…` with `target="_blank"` and `rel="noopener noreferrer"`.
-7. Clear states cover loading, success, zero Wikipedia results, errors/timeouts, and retry. Wikipedia output is never stored, proxied, or merged into the archive index.
-8. `robots.txt`, sitemap, `llms.txt`, `archive-index.json`, `graph.json` and search index URLs all include the deployment base and absolute origin.
+- **Articles:** factual entries about real-world topics.
+- **Lore records:** fictional people, organisations, places, events and concepts in an existing or new universe.
+- **Categories:** additions to the nested category tree.
+- **Corrections:** factual fixes, clearer explanations, improved references, accessibility improvements and bug fixes.
+- **Code and design:** improvements to search, navigation, performance, testing and the overall experience.
 
-**Attribution:** Wikipedia content is available under the [Creative Commons Attribution-ShareAlike 4.0 License](https://creativecommons.org/licenses/by-sa/4.0/). ZAARCHIVE only queries the public API and displays attributed results; it does not host Wikipedia content.
+### Editorial expectations
 
-## Fictional lore system
+1. **Be clear about what is factual and what is fictional.** Fictional records belong in the lore namespace.
+2. **Use reliable sources.** Prefer primary documents, official records, technical specifications and reputable reporting where appropriate.
+3. **Cite claims close to the information they support.** Include publication dates and access dates where useful.
+4. **Do not invent citations.** If a source cannot be checked, say so rather than presenting it as verified.
+5. **Be transparent about uncertainty.** Distinguish confirmed information, estimates, interpretation and unknown details.
+6. **Respect copyright.** Summarise in your own words, quote only what is necessary, and credit external material.
+7. **Disclose meaningful AI assistance.** AI-generated or AI-assisted text and code must still be reviewed; contributors are responsible for the material they submit.
 
-- Fictional content lives in a distinct namespace: `/lore/<universe>/<slug>/`. It never appears in the article directory, article category counts, or article search mix; lore documents are clearly marked “Fictional record” in banners, cards and search results.
-- A universe is a YAML manifest (`src/content/universes/<id>.yaml`) with name, tagline, description, glyph, optional illustration, and order.
-- Lore records are Markdown files under `src/content/lore/<universe>/` with `universe`, `entityType` (`character`, `organization`, `location`, `event`, `item`, `concept`, `timeline`, `other`), `aliases`, `relationships` (typed, same-universe targets), `timeline` (dated events, optionally linked to another record), plus shared fields such as `infobox` and `references`.
-- A real article category, **Fictional Lore**, is only for real-world writing *about* fiction (guides, histories, criticism). Invented characters and places belong under `/lore/`.
-- Structured data is ready for future tools: typed relationships and timelines power the universe timeline, backlinks, `graph.json` and search (aliases, timeline text and relationship descriptions are indexed). No lore editor or visual graph explorer is included yet.
-
-## How to contribute
-
-ZAARCHIVE is open to contributions — just write a Markdown file and open a pull request. There is no database, no admin panel, and no backend to learn.
-
-**What to submit:**
-- **Articles** — real-world topics about technology, telecom, science, internet culture, history, computing, or anything worth archiving. Save as `src/content/articles/<slug>.md` with frontmatter.
-- **Categories** — YAML manifests under `src/content/categories/`. A file at `telecommunications/satellite-comms.yaml` becomes the nested category `telecommunications/satellite-comms`.
-- **Fictional lore** — invented worlds under `/lore/`. Add a universe manifest in `src/content/universes/` and records under `src/content/lore/<universe>/<slug>.md`. Lore never mixes with real articles.
-
-**How to format:**
-```md
----
-title: "My New Topic"
-description: "One or two sentences that explain why this record belongs here."
-category: "random"
-tags: [Example, Markdown]
-type: "article"
-created: "2026-12-18"
-updated: "2026-12-18"
----
-Opening paragraph with a [related record](/articles/orange-slovakia/).
-```
-
-**Before committing**, run the validation gate:
-```bash
-npm run build
-npm run verify:links
-npm test
-npm run test:e2e
-```
-
-Then open a pull request. GitHub Actions runs the same checks and deploys `main` to GitHub Pages automatically.
-
-**Contact:**
-- Discord: https://discord.com/users/1183130437858643978
-- Email: samtel.github@proton.me
-
-## Authoring
-
-Read **[docs/authoring.md](docs/authoring.md)** for the complete guide (every frontmatter field, link rules, images, categories, universes, lore records, validation and troubleshooting) or `/contribute/` on the live site for the short version.
-
-The shortest possible article:
+### Article example
 
 ```md
 ---
 title: "My New Topic"
-description: "One or two sentences that explain why this record belongs in the archive."
-category: "random"
-tags: [Example, Markdown]
-created: "2026-12-18"
-updated: "2026-12-18"
+description: "A concise explanation of the topic and why it belongs in the archive."
+category: "existing-category-id"
+tags:
+  - Example
+  - Technology
+created: "2026-12-19"
+updated: "2026-12-19"
 ---
 
-Opening paragraph with a [related record](/articles/orange-slovakia/).
+Opening paragraph with a [related article](/articles/orange-slovakia/).
 
 ## First section
 
-Body text.
+Explain the topic and cite reliable sources.
 ```
 
-Save it as `src/content/articles/my-new-topic.md`, run `npm run build`, and it appears at `/zaarchive/articles/my-new-topic/` with a raw twin at `/zaarchive/articles/my-new-topic.md`.
+Use an existing category ID, not an invented category name. Internal Markdown links use base-less paths such as `/articles/orange-slovakia/`; the site applies the deployment prefix automatically.
 
-## Validation and tests
+### Before opening a pull request
 
-| Command | What it checks |
+```bash
+npm ci
+npm test
+npm run build
+npm run verify:links
+npm run test:e2e
+```
+
+See **[docs/authoring.md](docs/authoring.md)** and the site's **[contribution page](https://itztotalynotsam.github.io/zaarchive/contribute/)** for the full instructions.
+
+## Routes and data
+
+The website includes the homepage, article directory, category tree, lore and universe pages, local search, contribution guide and a custom not-found page.
+
+It also publishes machine-readable resources, including:
+
+| Resource | Purpose |
 | --- | --- |
-| `npm run check` | Astro/TypeScript diagnostics. |
-| `npm test` | Vitest unit tests: query parsing and qualifiers, tokenizer, MiniSearch serialization round-trip, prefix/fuzzy/AND and filter-only search, remark/rehype plugins, Markdown link extraction, plain-text utilities, category tree building. |
-| `npm run build` | Content schemas, cross-file validation (categories, relations, links, images, dates), JSON-LD, all routes, raw Markdown, `llms.txt`, JSON indexes, sitemap, robots. |
-| `npm run verify:links` | Walks every built HTML page and validates internal links, assets, `srcset`, stylesheet/inline URLs, fragment anchors, canonical URLs, `target="_blank"` safety, base-path prefixes, local-dev URL leakage, sitemap coverage, `robots.txt`, `llms.txt`, `archive-index.json`, `graph.json`, `search-index.json`, and raw Markdown files. External URLs are counted, never fetched, so the check is deterministic and offline-safe. |
-| `npm run test:e2e` | Playwright against the production preview: homepage sections and stats, header/mobile menu, 404, categories and nested shelves, article directory filtering, tag chips, article rendering (infobox, TOC anchors, code copy, table scroll wrapper, internal/external links, references, backlinks, JSON-LD, raw Markdown), lore pages (banner, relationships, timeline, universe illustration, search isolation), search (idle laziness, local results without Wikipedia contact, qualifiers, prefix/typo, zero-match fallback with required strings, loading/error/empty/Wikipedia-only states, index failure, request parameters, snippet sanitisation, new-tab links), responsive overflow at 360/390/1024 px, reduced-motion aurora, skip link, and axe-core WCAG 2.x A/AA scans on all key pages and dynamic states. Wikipedia calls are mocked with `page.route` — tests never depend on the real API. |
+| `/llms.txt` | A compact guide to the archive for language models and tools |
+| `/archive-index.json` | Structured overview of articles, lore, categories and site metadata |
+| `/search-index.json` | Search data used by the browser |
+| `/graph.json` | Nodes and typed relationships across the archive |
+| `/sitemap.xml` | Search-engine sitemap |
+| `/robots.txt` | Crawler guidance |
+| Article and lore `.md` routes | Raw Markdown source, including frontmatter |
 
-## Deploying to GitHub Pages
+On the live project site these routes are served beneath `/zaarchive`.
 
-**Deployment is a push to `main`.** The workflow at `.github/workflows/pages.yml` runs unit tests, the production build, link validation, and the Playwright/axe suite. If everything passes on `main`, it uploads `dist/` and publishes it with GitHub Actions. Pull requests run the same checks without deploying.
+## Deployment
 
-- **Live site:** https://itztotalynotsam.github.io/zaarchive/
-- **Repository:** https://github.com/itztotalynotsam/zaarchive
+The production site is hosted with GitHub Pages:
 
-### First deploy (two steps)
+https://itztotalynotsam.github.io/zaarchive/
 
-1. **One-time GitHub setting:** open **Settings → Pages → Build and deployment** at https://github.com/itztotalynotsam/zaarchive/settings/pages and set **Source** to **GitHub Actions**. (On free plans the repository must be public. No secrets, environment variables or branch configuration are needed.)
-2. **Push `main`:**
+The workflow in `.github/workflows/pages.yml` runs the repository's checks and builds the site. Pushes to the configured deployment branch can publish the generated site when the workflow succeeds. Pull requests are checked before merging.
 
-   ```bash
-   git push -u origin main
-   ```
+To configure Pages for a fork, review the repository's GitHub Pages settings and the values in `site.config.mjs`. The current site uses the `/zaarchive` project path; a fork or custom domain may need a different `base` and `siteUrl`.
 
-   The `origin` remote is already configured in this clone. If you are starting from a fresh clone without a remote:
+## Licensing
 
-   ```bash
-   git remote add origin https://github.com/itztotalynotsam/zaarchive.git
-   git push -u origin main
-   ```
+The repository includes an [MIT License](LICENSE). That licence applies to the material it covers in this repository; it does not relicense third-party sources, trademarks, quoted material or externally supplied assets. Individual references and source licences remain applicable.
 
-Then watch the **Actions** tab. The first run takes a few minutes because it installs Chromium and runs the full test suite; when the job turns green, the site is live at the URL above. Every later push to `main` redeploys automatically, a pull request is checked without deploying, and **Actions → Build, test and deploy to GitHub Pages → Run workflow** re-deploys on demand.
+Wikipedia search results are retrieved live from Wikipedia and remain subject to Wikipedia's attribution and CC BY-SA 4.0 terms.
 
-### What the workflow does
+---
 
-1. Sets up Node 24 from `.nvmrc` and runs `npm ci`.
-2. Runs `npm test`, `npm run build`, `npm run verify:links`, installs Chromium and runs `npm run test:e2e`.
-3. On `main` only: configures Pages, uploads `dist/` (including `public/.nojekyll`, so `_astro/` assets and raw files are served without Jekyll), and deploys with `actions/deploy-pages`.
-
-Run `npm run ci` locally before pushing to execute the same checks in one command. The site is fully static: there is no server, database or upload step to manage.
-
-### Using a different owner, repository name or domain
-
-Edit `site.config.mjs`:
-
-- `siteUrl` — the origin only, for example `https://itztotalynotsam.github.io` (no path).
-- `base` — the project path, for example `/zaarchive`; use `''` for a user site served at the origin root or a custom domain.
-- `repoUrl` — the repository used by “edit on GitHub” links.
-
-Every page URL, canonical link, JSON endpoint, sitemap entry, raw link and `robots.txt` line derives from those values. The workflow itself is repository-agnostic. After changing them, run `npm run build && npm run verify:links && npm run test:e2e`. Note that the end-to-end helper (`tests/e2e/helpers.ts`) asserts the `/zaarchive` base path, so update it if you deploy under a different path. For a custom domain, also add `CNAME` to `public/` and set the domain in Settings → Pages.
-
-## Design notes
-
-- **Palette:** background `#080D17`, surface `#101C28`, mint `#75E6B1`, sky `#55BFEA`, ink `#E5F0F5`, muted `#8295A9`.
-- **Typography:** IBM Plex Sans (variable, with italic) for prose and UI, JetBrains Mono (variable) for labels, code and terminal motifs — self-hosted via Fontsource, no external font requests.
-- **Aurora:** `src/scripts/aurora.ts` draws an ASCII-glyph aurora on a fixed, `aria-hidden` canvas. Resolution is capped for low CPU use, the animation targets roughly 11 fps, pauses when the tab is hidden, draws a single static frame under `prefers-reduced-motion: reduce`, and reacts to live preference changes and resizes.
-- **Illustrations:** the WebP artwork in `src/assets/images/` and `public/og-default.png` are original, generated from code (`node scripts/generate-assets.mjs`) with `sharp` — no third-party image licences are involved. Replace or add your own images freely; keep alt text meaningful.
-- **Privacy:** no analytics, cookies, tracking pixels, external fonts or backend. The only runtime network request beyond the static site is the optional, browser-direct Wikipedia search.
-
-## Known limitations and next steps
-
-- No visual graph explorer yet; `graph.json` and typed relationships are already emitted for one.
-- No lore editor or CMS; content is Markdown/YAML in the repository.
-- No comments, user accounts, analytics or server-side search by design.
-- Search is English-oriented (accent folding and lowercasing, no stemming); Wikipedia fallback language is configured in `site.config.mjs`.
-- Real Wikipedia API behavior depends on the visitor's network; when blocked, the UI keeps direct Wikipedia links and local search available.
-
-## Content and licensing
-
-Original articles, lore, illustrations and code in this repository were written for ZAARCHIVE, and the repository is released under the [MIT License](LICENSE). External sources cited in references belong to their respective authors. Wikipedia search results are provided by Wikipedia under CC BY-SA 4.0 and are only displayed live from the public API.
+**ZAARCHIVE — Everything has a place in history.**
