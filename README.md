@@ -14,12 +14,12 @@ There is no backend, database, paid API, analytics or visitor tracking. Everythi
 
 | Collection | Count | Where |
 | --- | --- | --- |
-| Articles | 25 | `src/content/articles/*.md` → `/zaarchive/articles/<slug>/` |
-| Categories | 16 (13 top-level, 3 nested) | `src/content/categories/**/*.yaml` → `/zaarchive/categories/<path>/` |
-| Fictional universes | 1 | `src/content/universes/*.yaml` → `/zaarchive/lore/<universe>/` |
-| Fictional lore records | 5 | `src/content/lore/<universe>/*.md` → `/zaarchive/lore/<universe>/<slug>/` |
+| Articles | 62 | `src/content/articles/*.md` → `/zaarchive/articles/<slug>/` |
+| Categories | 17 | `src/content/categories/**/*.yaml` → `/zaarchive/categories/<path>/` |
+| Fictional universes | 2 | `src/content/universes/*.yaml` → `/zaarchive/lore/<universe>/` |
+| Fictional lore records | 28 | `src/content/lore/<universe>/*.md` → `/zaarchive/lore/<universe>/<slug>/` |
 
-Sample topics include a telecom field guide (Orange Slovakia, 5G SA, the Slovak telecom market, the submarine cables beneath the internet, the 2G sunset, Wangiri one-ring scams), science explainers (Aurora Borealis, the Banana Equivalent Dose, the Wow! Signal), internet folklore (the Million Dollar Homepage, the Hampster Dance, Boaty McBoatface, the egg that broke the internet, “the dress”), history (the Great Emu War, the Antikythera Mechanism, the history of encyclopedias), computing (RISC-V, RAG, digital preservation, rubber-duck debugging), meta documentation (ZAARCHIVE Itself, Why I Built ZAARCHIVE), random entries, and the fictional universe **The Halcyon Reach**.
+Sample topics include telecom (Orange Slovakia, 5G SA, Slovak telecom market, submarine cables, 2G sunset, Wangiri scams), science (Aurora Borealis, Banana Equivalent Dose, Wow! Signal), internet folklore (Million Dollar Homepage, Hampster Dance, Boaty McBoatface, the egg that broke the internet, “the dress”), history (Great Emu War, Antikythera Mechanism, history of encyclopedias), computing (RISC-V, RAG, digital preservation, rubber-duck debugging, QR codes, keyboard shortcuts, CAPTCHA, URL shortening, 404 errors, open source licenses, Bitcoin origins, cookie consent laws), meta documentation (ZAARCHIVE Itself, Why I Built ZAARCHIVE), and fictional universes (**The Halcyon Reach** and **samtel.**).
 
 Every article and lore record is also available as raw Markdown (`/articles/<slug>.md`, `/lore/<universe>/<slug>.md`).
 
@@ -158,11 +158,46 @@ All internal links are generated with the `/zaarchive` base prefix. Authored Mar
 - A real article category, **Fictional Lore**, is only for real-world writing *about* fiction (guides, histories, criticism). Invented characters and places belong under `/lore/`.
 - Structured data is ready for future tools: typed relationships and timelines power the universe timeline, backlinks, `graph.json` and search (aliases, timeline text and relationship descriptions are indexed). No lore editor or visual graph explorer is included yet.
 
+## How to contribute
+
+ZAARCHIVE is open to contributions — just write a Markdown file and open a pull request. There is no database, no admin panel, and no backend to learn.
+
+**What to submit:**
+- **Articles** — real-world topics about technology, telecom, science, internet culture, history, computing, or anything worth archiving. Save as `src/content/articles/<slug>.md` with frontmatter.
+- **Categories** — YAML manifests under `src/content/categories/`. A file at `telecommunications/satellite-comms.yaml` becomes the nested category `telecommunications/satellite-comms`.
+- **Fictional lore** — invented worlds under `/lore/`. Add a universe manifest in `src/content/universes/` and records under `src/content/lore/<universe>/<slug>.md`. Lore never mixes with real articles.
+
+**How to format:**
+```md
+---
+title: "My New Topic"
+description: "One or two sentences that explain why this record belongs here."
+category: "random"
+tags: [Example, Markdown]
+type: "article"
+created: "2026-12-18"
+updated: "2026-12-18"
+---
+Opening paragraph with a [related record](/articles/orange-slovakia/).
+```
+
+**Before committing**, run the validation gate:
+```bash
+npm run build
+npm run verify:links
+npm test
+npm run test:e2e
+```
+
+Then open a pull request. GitHub Actions runs the same checks and deploys `main` to GitHub Pages automatically.
+
+**Contact:**
+- Discord: https://discord.com/users/1183130437858643978
+- Email: samtel.github@proton.me
+
 ## Authoring
 
 Read **[docs/authoring.md](docs/authoring.md)** for the complete guide (every frontmatter field, link rules, images, categories, universes, lore records, validation and troubleshooting) or `/contribute/` on the live site for the short version.
-
-**Contributing:** the preferred route is a pull request with a Markdown file. You can also get in touch on Discord (`https://discord.com/users/1183130437858643978`) or by email at `samtel.github@proton.me`.
 
 The shortest possible article:
 
