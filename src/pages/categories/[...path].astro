@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import LoreCard from '../../components/LoreCard.astro';
 import { getArchive, getCategoryArticles, safeDecodeSlug } from '../../lib/archive';
 import { categoryAncestors } from '../../lib/categories';
 import {
@@ -35,6 +36,12 @@ const descendants = node.children;
 const isFictionalLore = node.id === 'fictional-lore';
 const parent = ancestors.at(-1);
 
+// When a category has no articles, check if a lore universe shares its name
+// (e.g. category "telecommunications/samtel" ↔ universe "samtel")
+const categoryLastSegment = node.id.split('/').pop() ?? '';
+const loreUniverse = archive.universes.find((u) => u.id === categoryLastSegment);
+const loreRecords = loreUniverse ? loreUniverse.entries : [];
+
 const crumbs = [
   { label: 'Home', href: withBase('/') },
   { label: 'Categories', href: withBase('/categories/') },
@@ -44,6 +51,7 @@ const crumbs = [
 
 const canonicalPath = `/categories/${node.id}/`;
 const lastUpdated = articles.map((article) => article.updated).sort((a, b) => b.localeCompare(a))[0];
+const totalEntries = articles.length + loreRecords.length;
 
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
@@ -83,7 +91,7 @@ const collectionJsonLd = {
 
 <BaseLayout
   title={`${node.title} — Category`}
-  description={`${node.description} Browse ${articles.length} ${articles.length === 1 ? 'article' : 'articles'} in the ${node.title} category on ZAARCHIVE.`}
+  description={`${node.description} Browse ${totalEntries} ${totalEntries === 1 ? 'entry' : 'entries'} in the ${node.title} category on ZAARCHIVE.`}
   canonicalPath={canonicalPath}
   active="categories"
   jsonLd={[collectionJsonLd, breadcrumbJsonLd]}
@@ -106,9 +114,17 @@ const collectionJsonLd = {
       <p class="page-lede">{node.description}</p>
       <div class="page-meta-row">
         <span class="badge badge-green">
-          {node.articleCount} {node.articleCount === 1 ? 'entry' : 'entries'} in total
+          {totalEntries} {totalEntries === 1 ? 'entry' : 'entries'} in total
         </span>
-        <span class="badge">{node.directCount} filed directly</span>
+        {articles.length > 0 && (
+          <span class="badge">{articles.length} article{articles.length === 1 ? '' : 's'}</span>
+        )}
+        {loreRecords.length > 0 && (
+          <span class="badge badge-blue">
+            {loreRecords.length} lore record{loreRecords.length === 1 ? '' : 's'}
+          </span>
+        )}
+        {node.directCount > 0 && <span class="badge">{node.directCount} filed directly</span>}
         {descendants.length > 0 && <span class="badge badge-blue">{descendants.length} subcategories</span>}
         {lastUpdated && <span class="badge">Last updated {formatDate(lastUpdated)}</span>}
         <a class="badge badge-blue" href={searchUrl(`category:"${node.title}"`)}>
@@ -158,7 +174,7 @@ const collectionJsonLd = {
         <h2 id="category-entries">
           {descendants.length > 0 ? 'All entries in this branch' : 'Entries'}
         </h2>
-        <span>{articles.length} {articles.length === 1 ? 'article' : 'articles'}</span>
+        <span>{totalEntries} {totalEntries === 1 ? 'entry' : 'entries'}</span>
       </div>
 
       {
@@ -168,6 +184,21 @@ const collectionJsonLd = {
               <ArticleCard article={article} showTags />
             ))}
           </div>
+        ) : loreRecords.length > 0 ? (
+          <>
+            <div class="empty-state">
+              <p>
+                No articles are filed in <strong>{node.title}</strong> yet, but this category matches
+                the <strong>{loreUniverse!.name}</strong> fictional universe — its records live in the
+                lore namespace instead:
+              </p>
+            </div>
+            <div class="record-list">
+              {loreRecords.map((record) => (
+                <LoreCard record={record} showUniverse={false} />
+              ))}
+            </div>
+          </>
         ) : (
           <div class="empty-state">
             <p>
