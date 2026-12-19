@@ -14,12 +14,12 @@ There is no backend, database, paid API, analytics or visitor tracking. Everythi
 
 | Collection | Count | Where |
 | --- | --- | --- |
-| Articles | 16 | `src/content/articles/*.md` → `/zaarchive/articles/<slug>/` |
+| Articles | 25 | `src/content/articles/*.md` → `/zaarchive/articles/<slug>/` |
 | Categories | 16 (13 top-level, 3 nested) | `src/content/categories/**/*.yaml` → `/zaarchive/categories/<path>/` |
 | Fictional universes | 1 | `src/content/universes/*.yaml` → `/zaarchive/lore/<universe>/` |
 | Fictional lore records | 5 | `src/content/lore/<universe>/*.md` → `/zaarchive/lore/<universe>/<slug>/` |
 
-Sample topics include a telecom field guide (Orange Slovakia, 5G SA, the Slovak telecom market), science explainers (Aurora Borealis, the Banana Equivalent Dose), internet lore (the egg that broke the internet, “the dress”), computing (RISC-V, RAG, digital preservation, rubber-duck debugging), meta documentation (ZAARCHIVE Itself, Why I Built ZAARCHIVE), random entries, and the fictional universe **The Halcyon Reach**.
+Sample topics include a telecom field guide (Orange Slovakia, 5G SA, the Slovak telecom market, the submarine cables beneath the internet, the 2G sunset, Wangiri one-ring scams), science explainers (Aurora Borealis, the Banana Equivalent Dose, the Wow! Signal), internet folklore (the Million Dollar Homepage, the Hampster Dance, Boaty McBoatface, the egg that broke the internet, “the dress”), history (the Great Emu War, the Antikythera Mechanism, the history of encyclopedias), computing (RISC-V, RAG, digital preservation, rubber-duck debugging), meta documentation (ZAARCHIVE Itself, Why I Built ZAARCHIVE), random entries, and the fictional universe **The Halcyon Reach**.
 
 Every article and lore record is also available as raw Markdown (`/articles/<slug>.md`, `/lore/<universe>/<slug>.md`).
 
