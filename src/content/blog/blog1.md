@@ -1,6 +1,6 @@
 ---
 title: "my first post here"
-description: "wtvr i wanna do"
+description: "wtvr i wanna do — posting about my first time blogging here"
 tags: [Update, Notes]
 created: "2026-12-20"
 updated: "2026-12-20"
