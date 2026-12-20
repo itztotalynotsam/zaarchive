@@ -21,6 +21,8 @@ featured: true
 featuredOrder: 1
 infobox:
   title: "Orange Slovensko, a.s."
+  image: "orange-slovakia-logo.webp"
+  imageAlt: "Orange Slovensko company logo"
   fields:
     - label: "Earlier name"
       value: "Globtel / Globtel GSM"
@@ -64,6 +66,12 @@ references:
 
 This article follows the company's history and major network transitions. It distinguishes the legal company, its consumer-facing brand and the international group that owns it.
 
+## Company at a Glance
+
+Orange Slovensko is Slovakia's second-largest mobile network operator. The company was founded as Globtel in 1997 and rebranded as Orange Slovensko in 2002 after Orange S.A. acquired a controlling stake. It provides mobile voice, SMS, mobile broadband and fixed broadband services to residential and business customers across Slovakia.
+
+Owned by Orange S.A. (France), the company operates under the Orange brand nationwide and competes with Slovak Telekom and O2 Slovakia in the domestic market.
+
 ## Before Orange: the Globtel years
 
 Globtel GSM began commercial operation on **15 January 1997**. Its GSM 900 network introduced digital cellular service at a time when mobile phones were still expensive and mobile ownership was far from universal. EuroTel's analogue NMT service had preceded it, and EuroTel's own GSM network followed soon after. Together, the two operators helped establish Slovakia's first competitive mobile market.
@@ -81,6 +89,12 @@ The new brand arrived during a period of rapid growth in mobile ownership. Orang
 The 2000s brought successive upgrades to the existing cellular network. GPRS and EDGE enabled packet data over GSM, while UMTS/HSPA introduced a faster mobile-broadband layer. These technologies changed the phone from a device used mostly for calls and text messages into a practical way to access email, websites and multimedia.
 
 Mobile broadband also required investment beyond the antenna. Operators had to upgrade backhaul, core systems, subscriber management and billing. The same process later repeated with LTE and 5G, with each generation bringing a new radio interface and changes deeper in the network.
+
+## Network evolution
+
+Orange's network has evolved through multiple generations of mobile technology. It began with GSM 900 and GSM 1800 voice and SMS, added GPRS and EDGE for basic packet data, then UMTS/HSPA for 3G mobile broadband. LTE brought fourth-generation mobile broadband with much higher capacity, and 5G NR is now being deployed for the highest speeds and lowest latency.
+
+Throughout this evolution, Orange has maintained backward compatibility with older devices while adding new layers. Customers with older phones can still make calls and send texts on GSM, while modern smartphones connect to LTE or 5G for data.
 
 ## Fibre and converged services
 
